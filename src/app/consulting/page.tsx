@@ -5,9 +5,9 @@ import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
-  title: "コンサルティング事業 | 株式会社サムライウタリ",
+  title: "経営企画支援 | 株式会社サムライウタリ",
   description:
-    "100億宣言を、実行に変える。社長の右腕と地方国公立大の学生チームが、宣言に書いた課題の実行まで伴走する経営支援サービスです。",
+    "絵に描いた餅で終わらせず、戦略から実行まで一気通貫で支援します。通常業務ではない新しい試みのプロジェクトを、事業と組織の両面から引き受けます。",
 };
 
 export default function ConsultingPage() {

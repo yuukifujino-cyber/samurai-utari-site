@@ -1,96 +1,153 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
-  ArrowRight,
-  BadgeCheck,
   Bot,
   ChartColumn,
-  ClipboardList,
-  GraduationCap,
+  Compass,
   Lightbulb,
   ListChecks,
   Megaphone,
-  MessageCircle,
   Network,
-  Sprout,
-  Star,
+  Search,
   Target,
-  UserRound,
-  UserRoundCheck,
   UserRoundSearch,
-  UserRoundX,
-  Users,
-  Workflow,
 } from "lucide-react";
 import { ScrollFadeIn } from "./scroll-fade-in";
 import { FlowArrow, IconCircle, SectionLabel, interFont, serifFont } from "./ui-parts";
 
-type IconText = { icon: LucideIcon; name: string; detail: string };
+type Area = { icon: LucideIcon; name: string; lead: string; detail: string };
 
-const walls: IconText[] = [
-  { icon: Lightbulb, name: "構想が社長の頭の中で止まる", detail: "動かす人が社内にいない" },
-  { icon: UserRoundX, name: "経営企画を任せる人がいない", detail: "専任を置く余裕もない" },
-  { icon: UserRoundSearch, name: "若手が採れない、定着しない", detail: "成長の担い手が足りない" },
-  { icon: Bot, name: "AIを入れても現場で使われない", detail: "導入で止まっている" },
-];
-
-/** 北海道の100億宣言企業143社の宣言書を集計（2026-11-08時点・docs/research_hokkaido_100oku_issues_20261108.md） */
-const declarationStats = [
-  { name: "人材（採用・育成）", rate: 83 },
-  { name: "DX・業務効率化", rate: 71, note: "うちAIの活用を明記 15%" },
-  { name: "販路拡大・マーケティング", rate: 64 },
-  { name: "組織・経営体制づくり", rate: 42 },
-];
-
-const roles: IconText[] = [
-  { icon: UserRound, name: "パートナー 藤野", detail: "論点と優先順位を決める責任者" },
-  { icon: ClipboardList, name: "PM", detail: "藤野が兼任、または案件ごとに配置" },
-  { icon: GraduationCap, name: "北大生チーム", detail: "調査・資料・実務を動かす" },
-];
-
-const examples = [
-  { issue: "管理部門を効率化したい", action: "月次集計と会議資料をAIで自動化", result: "毎月自動で回る仕組み" },
-  { issue: "新しい人事制度を定着させたい", action: "説明資料づくりと現場の運用を支援", result: "現場で回る運用ルール" },
-  { issue: "若手を採用したい", action: "学生の目線で採用の打ち手を設計・実行", result: "自社で回せる採用の型" },
-  { issue: "新規事業を立ち上げたい", action: "市場調査と事業の検証を実行", result: "進めるか判断できる材料" },
-];
-
-const areas: { icon: LucideIcon; name: string; studentStrength?: boolean }[] = [
-  { icon: UserRoundSearch, name: "採用支援・人材育成", studentStrength: true },
-  { icon: Bot, name: "AI導入・定着", studentStrength: true },
-  { icon: Megaphone, name: "マーケティング" },
-  { icon: Network, name: "組織・経営体制" },
-  { icon: Target, name: "経営戦略" },
-  { icon: ChartColumn, name: "経営企画" },
-  { icon: Lightbulb, name: "新規事業開発" },
-  { icon: ListChecks, name: "プロジェクト推進" },
-];
-
-const values: IconText[] = [
-  { icon: UserRoundCheck, name: "合う人を見極める", detail: "経歴書だけでなく、実力と人柄で選ぶ" },
-  { icon: BadgeCheck, name: "実行の手まで揃う", detail: "提案で終わらず、現場の実務まで" },
-  { icon: Sprout, name: "若い世代との縁が残る", detail: "若者の目線と接点が、社内に残る" },
-];
-
-const flow: IconText[] = [
-  { icon: MessageCircle, name: "ヒアリング", detail: "宣言の課題から伺う" },
-  { icon: ClipboardList, name: "ご提案", detail: "御社に合う形を考える" },
-  { icon: Users, name: "チーム組成", detail: "最適な体制を組む" },
-  { icon: Workflow, name: "伴走・実行", detail: "自社で回せる形に" },
-];
-
-const faqs = [
+const businessAreas: Area[] = [
   {
-    q: "学生に経営の仕事を任せて大丈夫ですか？",
-    a: "経営の判断は責任者が担います。学生は責任者の指示のもとで、調査や資料づくりなどの実務を担当します。",
+    icon: Lightbulb,
+    name: "事業開発",
+    lead: "新しい事業や商品をつくる",
+    detail: "市場と顧客の調査、事業モデルの検討、最初の顧客獲得まで。",
   },
   {
-    q: "機密情報の扱いはどうなりますか？",
-    a: "学生を含む関係者と秘密保持契約を結び、扱う情報を必要な範囲に絞ります。",
+    icon: Megaphone,
+    name: "マーケティング・営業",
+    lead: "いまある事業の売上を伸ばす",
+    detail: "Web広告、営業の仕組みづくり、販路と協業先の開拓。",
+  },
+];
+
+const organizationAreas: Area[] = [
+  {
+    icon: Network,
+    name: "組織・人事の設計",
+    lead: "事業の計画から逆算して決める",
+    detail: "人員計画、等級・評価などの制度の見直し。",
   },
   {
-    q: "費用はどのくらいかかりますか？",
-    a: "内容と体制によって異なるため、ヒアリングのうえでご提案します。",
+    icon: UserRoundSearch,
+    name: "採用・育成",
+    lead: "決めた計画に沿って、人を採り、育てる",
+    detail: "採用の進め方づくり、若手の育成、研修の設計。",
+  },
+];
+
+const aiUses = [
+  {
+    side: "事業側での使い方",
+    detail: "生成AIを組み込んだ新しいサービスや商品の検討。営業やマーケティングの判断を助ける仕組みづくり。",
+  },
+  {
+    side: "組織側での使い方",
+    detail: "生成AIの導入と、社内に定着させるまでの支援。集計などの業務の自動化、使いこなすための研修。",
+  },
+];
+
+const steps: { icon: LucideIcon; name: string }[] = [
+  { icon: Search, name: "現状の把握" },
+  { icon: Target, name: "課題の特定" },
+  { icon: Compass, name: "解決の方向性" },
+  { icon: ChartColumn, name: "目標と指標" },
+  { icon: ListChecks, name: "実行計画" },
+];
+
+/** result が null の事例は、結果が未確定のため「結果」の行を表示しない */
+const cases: { area: string; client: string; theme: string; issue: string; action: string; result: string | null }[] = [
+  {
+    area: "事業開発",
+    client: "人材育成・出版の大手企業",
+    theme: "新規事業2テーマの顧客ニーズ検証",
+    issue: "トップダウンで始まった新規事業2テーマで、顧客の課題と解決策が仮説のままだった。",
+    action: "使い手と買い手それぞれへのインタビューを設計し、想定顧客24名にヒアリング。結果を分析して報告書にまとめた。",
+    result: "2テーマそれぞれの、狙うべき顧客と導入の進め方を提言。競合の分析と合わせて、役員合宿の討議資料になった。",
+  },
+  {
+    area: "マーケティング・営業",
+    client: "太陽光発電の施工・販売会社",
+    theme: "Web広告による集客",
+    issue: "Webからの問い合わせを増やしたかった。",
+    action: "Google・Yahoo・Metaの広告を責任者として運用。訴求案、LP、ABテストまで担当。",
+    result: null,
+  },
+  {
+    area: "組織・人事の設計",
+    client: "サイン・看板の大手メーカー",
+    theme: "中期経営計画と連動した人事・教育制度の改革",
+    issue: "中期経営計画に合わせて、人事制度と教育の仕組みを見直す必要があった。",
+    action: "PMOとして全体を進行。等級・評価・報酬制度の現状との差の分析、改革ロードマップ、新しいキャリアコースの設計、学習ロードマップの設計を担当。",
+    result: "約1年で、制度の切り替えと教育の整備の段階まで進めた。",
+  },
+  {
+    area: "採用・育成（採用）",
+    client: "自動車メーカーのグループ会社",
+    theme: "新卒採用の戦略設計",
+    issue: "採用の進め方が部門ごとに分かれ、全体が見えていなかった。",
+    action: "各部門へのヒアリングで採用の流れを見える化。求める人物像と採用基準を整理し、市場と競合の調査をもとに施策プランを設計。",
+    result: null,
+  },
+  {
+    area: "採用・育成（育成）",
+    client: "自社の教育事業（北海道）",
+    theme: "大学生・若手社会人の育成",
+    issue: "地方には、学生が経営やお金を実践的に学ぶ場が少ない。",
+    action: "経営の基礎、ファイナンス、キャリア設計のプログラムを提供し、一人ひとりにコーチング。運営チーム4名のマネジメントも担当。",
+    result: "これまでに伴走した大学生・若手社会人は100名超。",
+  },
+  {
+    area: "AIの活用（組織側）",
+    client: "ライブ配信事務所グループ",
+    theme: "経営指標の自動集計",
+    issue: "月次の集計に毎回4時間かかり、経営判断に使う数字がすぐに見られなかった。",
+    action: "売上の算出ルールを整理し直し、データを突き合わせて検証。生成AIを使って自動集計の仕組みを実装し、運用の体制まで整えた。",
+    result: "月次の集計が4時間から10分以内になり、指標を毎月すぐ確認できるようになった。",
+  },
+];
+
+const career: { label: string; title: string; period?: string; body: string[]; points?: string[]; after?: string }[] = [
+  {
+    label: "戦略をつくる",
+    title: "コンサルティングファームで、大手企業の事業開発を支援",
+    period: "2023年〜",
+    body: [
+      "経営コンサルタントとして、製薬・自動車・保険・人材育成の大手企業で、事業の構想から事業化の判断までを支援してきました。",
+    ],
+    points: [
+      "新規事業2テーマで、想定顧客24名へのヒアリングを設計・実施し、狙うべき顧客と進め方を提言",
+      "ヘルスケア領域の新規事業で、競合の参入構造を調べて構想を具体化し、役員合宿の討議資料に",
+      "地域共創型の新規事業で、全国281自治体の施策と交付金を調査し、営業先選定の土台に",
+    ],
+    after: "専務・事業部長クラスとの論点整理や合意形成も担当してきました。",
+  },
+  {
+    label: "実行する",
+    title: "自分で事業を立ち上げ、経営している",
+    body: [
+      "大学卒業後に独立し、若手起業家・フリーランス向けのシェアハウスを広島で創業しました。2022年からは、経営・ファイナンスを学ぶ教育事業の北海道拠点をゼロから立ち上げ、事業構想、SNSでの集客、運営チーム4名のマネジメントまでを責任者として担っています。2024年に株式会社サムライウタリを設立しました。",
+      "支援先でも、手を動かすところまで担当します。太陽光発電会社ではWeb広告とLP改善を責任者として運用しました。ある企業では、生成AIを使って月次の経営指標の集計を4時間から10分に短縮する仕組みを、構想から実装まで担当しました。",
+    ],
+  },
+  {
+    label: "若手を育てる",
+    title: "6年間、地方の大学生・若手社会人と学ぶ場を続けている",
+    body: [
+      "広島大学在学中に、学生向けのスタートアップ体験プログラムを企画し、複数の地域に広げました。独立後の6年間、地方の大学生・若手社会人向けの勉強会を続けています。これまでに伴走した人数は100名を超えます。",
+      "企業向けには、全8回・16時間の研修を設計し、受講者が実際に動くツールを完成させるところまで伴走しました。",
+    ],
   },
 ];
 
@@ -105,25 +162,37 @@ function Heading({ children }: { children: ReactNode }) {
   );
 }
 
+function Lead({ children }: { children: ReactNode }) {
+  return (
+    <p className="max-w-[720px] text-[15px] md:text-[16px] leading-[2] text-[#1c1e2b]/80 mb-10 md:mb-12" style={serifFont}>
+      {children}
+    </p>
+  );
+}
+
 function LpHero() {
   return (
     <section className="pt-[150px] md:pt-[200px] pb-[90px] md:pb-[130px] px-6 md:px-[60px] bg-[#123563] text-center">
       <div className="max-w-[900px] mx-auto">
         <p className="mb-6 text-[13px] tracking-[0.3em] text-[#e8dfc9]" style={serifFont}>
-          コンサルティング事業
+          経営企画支援
         </p>
         <h1
-          className="text-[34px] md:text-[60px] font-normal leading-[1.5] tracking-[0.06em] text-white mb-7"
+          className="text-[24px] md:text-[44px] font-normal leading-[1.6] tracking-[0.06em] text-white mb-7"
           style={serifFont}
         >
-          100億宣言を、
+          絵に描いた餅で
           <br className="md:hidden" />
-          実行に変える。
+          終わらせず、
+          <br />
+          戦略から実行まで
+          <br className="md:hidden" />
+          一気通貫で支援します。
         </h1>
         <p className="text-[15px] md:text-[18px] leading-[1.9] text-white/90 mb-10" style={serifFont}>
-          社長の右腕と地方国公立大の学生チームが、
+          通常業務ではない、新しい試みのプロジェクトを、
           <br className="hidden md:block" />
-          宣言に書いた課題の実行まで伴走します。
+          計画づくりから実行まで引き受けます。
         </p>
         <a
           href="#contact"
@@ -137,250 +206,187 @@ function LpHero() {
   );
 }
 
-function DeclarationData() {
+function AreaColumn({ title, direction, areas }: { title: string; direction: string; areas: Area[] }) {
   return (
-    <section className="py-[90px] md:py-[130px] px-6 md:px-[60px] bg-white">
-      <div className="max-w-[1000px] mx-auto">
-        <ScrollFadeIn>
-          <SectionLabel>データ</SectionLabel>
-          <Heading>
-            北海道の
-            <br className="md:hidden" />
-            100億宣言企業143社が、
-            <br />
-            宣言書に書いた
-            <br className="md:hidden" />
-            課題と投資の領域。
-          </Heading>
-          <ol className="list-none m-0 p-0 space-y-7">
-            {declarationStats.map((stat, i) => (
-              <li key={stat.name}>
-                <div className="flex items-baseline justify-between gap-4 mb-2">
-                  <p className="text-[16px] md:text-[18px] font-medium text-[#123563] m-0" style={serifFont}>
-                    <span className="mr-3 text-[13px] text-[#8b2500]" style={interFont}>
-                      {i + 1}
-                    </span>
-                    {stat.name}
-                  </p>
-                  <p className="text-[26px] md:text-[32px] text-[#123563] m-0 leading-none" style={serifFont}>
-                    {stat.rate}
-                    <span className="text-[14px] ml-0.5">%</span>
-                  </p>
-                </div>
-                <div className="h-2.5 bg-[#123563]/10" aria-hidden="true">
-                  <div className="h-full bg-[#123563]" style={{ width: `${stat.rate}%` }} />
-                </div>
-                {stat.note && (
-                  <p className="mt-2 text-[13px] text-[#8b2500] m-0" style={serifFont}>
-                    {stat.note}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8 text-[12px] leading-[1.8] text-[#1c1e2b]/70" style={serifFont}>
-            ※ 100億企業成長ポータルに掲載の北海道の宣言企業143社の宣言書を当社で集計（2026年11月時点）。各領域に触れている企業の割合で、1社が複数の領域に該当します。
-          </p>
-        </ScrollFadeIn>
-      </div>
-    </section>
-  );
-}
-
-function Walls() {
-  return (
-    <section className="py-[90px] md:py-[130px] px-6 md:px-[60px] bg-[#faf8f3]">
-      <div className="max-w-[1000px] mx-auto">
-        <ScrollFadeIn>
-          <SectionLabel>課題</SectionLabel>
-          <Heading>宣言の次に、こんな壁はありませんか。</Heading>
-          <ul className="grid sm:grid-cols-2 gap-x-10 list-none m-0 p-0 border-t border-[#123563]/15">
-            {walls.map((wall) => (
-              <li key={wall.name} className="flex items-center gap-5 py-6 border-b border-[#123563]/15">
-                <IconCircle icon={wall.icon} dark={false} />
-                <div>
-                  <p className="text-[17px] font-medium text-[#123563] leading-[1.5] mb-1" style={serifFont}>
-                    {wall.name}
-                  </p>
-                  <p className="text-[14px] text-[#1c1e2b]/75 m-0" style={serifFont}>
-                    {wall.detail}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </ScrollFadeIn>
-      </div>
-    </section>
-  );
-}
-
-function TeamStructure() {
-  return (
-    <section className="py-[90px] md:py-[130px] px-6 md:px-[60px] bg-white">
-      <div className="max-w-[1000px] mx-auto">
-        <ScrollFadeIn>
-          <SectionLabel>体制</SectionLabel>
-          <Heading>足りない実行力を、チームで補います。</Heading>
-          <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4 md:gap-3">
-            {roles.map((role, i) => (
-              <div key={role.name} className="contents">
-                <div className="flex-1 flex flex-col items-center text-center gap-3">
-                  <IconCircle icon={role.icon} size="lg" dark={false} />
-                  <p className="text-[17px] font-medium text-[#123563] m-0" style={serifFont}>
-                    {role.name}
-                  </p>
-                  <p className="text-[14px] leading-[1.7] text-[#1c1e2b]/75 m-0" style={serifFont}>
-                    {role.detail}
-                  </p>
-                </div>
-                {i < roles.length - 1 && <FlowArrow dark={false} className="md:mt-5" />}
-              </div>
-            ))}
-          </div>
-        </ScrollFadeIn>
-      </div>
-    </section>
-  );
-}
-
-function Examples() {
-  const headers = ["宣言に書かれる課題", "私たちが動くこと", "御社に残るもの"];
-  return (
-    <section className="py-[90px] md:py-[130px] px-6 md:px-[60px] bg-[#123563]">
-      <div className="max-w-[1000px] mx-auto">
-        <ScrollFadeIn>
-          <SectionLabel dark>支援イメージ</SectionLabel>
-          <h2
-            className="text-2xl md:text-[32px] font-normal leading-[1.6] tracking-[0.04em] mb-10 md:mb-14 text-white"
-            style={serifFont}
-          >
-            たとえば、こんな支援です。
-          </h2>
-          <div className="hidden md:grid grid-cols-[1fr_24px_1fr_24px_1fr] gap-4 pb-3 border-b border-white/30">
-            {headers.map((header, i) => (
-              <p
-                key={header}
-                className="text-[13px] tracking-[0.1em] text-[#e8dfc9] m-0"
-                style={{ ...serifFont, gridColumn: i * 2 + 1 }}
-              >
-                {header}
+    <div className="border-t-2 border-[#123563] pt-5">
+      <p className="text-[20px] font-medium text-[#123563] m-0" style={serifFont}>
+        {title}
+      </p>
+      <p className="mt-1 mb-2 text-[13px] text-[#1c1e2b]/70" style={serifFont}>
+        {direction}
+      </p>
+      <ul className="list-none m-0 p-0">
+        {areas.map((area) => (
+          <li key={area.name} className="flex items-start gap-5 py-6 border-b border-[#123563]/15">
+            <IconCircle icon={area.icon} dark={false} />
+            <div>
+              <p className="text-[17px] font-medium text-[#123563] leading-[1.5] mb-1" style={serifFont}>
+                {area.name}
               </p>
+              <p className="text-[14px] text-[#8b2500] mb-1" style={serifFont}>
+                {area.lead}
+              </p>
+              <p className="text-[14px] leading-[1.8] text-[#1c1e2b]/75 m-0" style={serifFont}>
+                {area.detail}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** 対応領域の全体像。頂点＝経営、左右＝事業側と組織側、底辺＝AIの活用 */
+function AreasDiagram() {
+  const ink = "#123563";
+  const accent = "#8b2500";
+  const jp = serifFont.fontFamily;
+  const en = interFont.fontFamily;
+  // 三角形：頂点 (200,56)、底辺 y=416、底辺の半幅 170
+  const half = (y: number) => ((y - 56) / 360) * 170;
+  const rules = [126, 256, 356, 416];
+  const cells = [
+    { x: 165, y: 212, no: "01", en: "BIZ DEV", jp: ["事業開発"] },
+    { x: 237, y: 212, no: "03", en: "DESIGN", jp: ["組織・人事"] },
+    { x: 140, y: 294, no: "02", en: "MARKETING", jp: ["マーケティング", "営業"] },
+    { x: 260, y: 294, no: "04", en: "TALENT", jp: ["採用・育成"] },
+  ];
+  return (
+    <figure className="m-0 mb-14 md:mb-16">
+      <svg
+        viewBox="0 0 400 440"
+        role="img"
+        aria-label="対応領域の全体像。経営を頂点に、事業側（事業開発、マーケティング・営業）と組織側（組織・人事の設計、採用・育成）があり、AIの活用が両方を支える。"
+        className="block w-full max-w-[540px] mx-auto"
+      >
+        {/* 外へ伸びる補助線 */}
+        <g stroke={ink} strokeOpacity="0.28" strokeWidth="0.6" strokeDasharray="2 4">
+          {rules.map((y) => (
+            <g key={y}>
+              <line x1="6" y1={y} x2={200 - half(y) - 4} y2={y} />
+              <line x1={200 + half(y) + 4} y1={y} x2="394" y2={y} />
+            </g>
+          ))}
+        </g>
+
+        {/* 頂点＝経営 */}
+        <text x="200" y="20" textAnchor="middle" fill={accent} fontSize="9" letterSpacing="4" style={{ fontFamily: en, fontWeight: 600 }}>
+          MANAGEMENT
+        </text>
+        <text x="200" y="42" textAnchor="middle" fill={ink} fontSize="14" letterSpacing="6" style={{ fontFamily: jp }}>
+          経営
+        </text>
+        <path d={`M200 56 L${200 + half(126)} 126 L${200 - half(126)} 126 Z`} fill={accent} />
+
+        {/* 外形と区切り線 */}
+        <path d="M200 56 L370 416 L30 416 Z" fill="none" stroke={ink} strokeWidth="1" />
+        <g stroke={ink} strokeWidth="0.8">
+          <line x1={200 - half(256)} y1="256" x2={200 + half(256)} y2="256" />
+          <line x1="200" y1="126" x2="200" y2="356" />
+        </g>
+
+        {/* 左右の見出し */}
+        <text x="136" y="150" textAnchor="end" fill={accent} fontSize="8.5" letterSpacing="2.5" style={{ fontFamily: en, fontWeight: 600 }}>
+          BUSINESS
+        </text>
+        <text x="130" y="168" textAnchor="end" fill={ink} fontSize="13" letterSpacing="3" style={{ fontFamily: jp }}>
+          事業側
+        </text>
+        <text x="264" y="150" fill={accent} fontSize="8.5" letterSpacing="2.5" style={{ fontFamily: en, fontWeight: 600 }}>
+          ORGANIZATION
+        </text>
+        <text x="270" y="168" fill={ink} fontSize="13" letterSpacing="3" style={{ fontFamily: jp }}>
+          組織側
+        </text>
+
+        {/* 4つの領域 */}
+        {cells.map((cell) => (
+          <g key={cell.no} textAnchor="middle">
+            <text x={cell.x} y={cell.y} fill={accent} fontSize="7" letterSpacing="1.5" style={{ fontFamily: en, fontWeight: 600 }}>
+              {`${cell.no}  ${cell.en}`}
+            </text>
+            {cell.jp.map((line, k) => (
+              <text key={line} x={cell.x} y={cell.y + 19 + k * 16} fill={ink} fontSize="12.5" letterSpacing="0.5" style={{ fontFamily: jp }}>
+                {line}
+              </text>
             ))}
-          </div>
-          <ul className="list-none m-0 p-0">
-            {examples.map((example) => (
-              <li
-                key={example.issue}
-                className="grid md:grid-cols-[1fr_24px_1fr_24px_1fr] items-center gap-2 md:gap-4 py-6 border-b border-white/20"
-              >
-                <p className="text-[16px] font-medium text-white m-0" style={serifFont}>
-                  {example.issue}
-                </p>
-                <ArrowRight size={18} className="hidden md:block text-[#e8dfc9]" aria-hidden="true" />
-                <p className="text-[15px] text-white/85 m-0" style={serifFont}>
-                  {example.action}
-                </p>
-                <ArrowRight size={18} className="hidden md:block text-[#e8dfc9]" aria-hidden="true" />
-                <p className="text-[15px] font-medium text-[#e8dfc9] m-0" style={serifFont}>
-                  {example.result}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-[13px] text-white/70" style={serifFont}>
-            ※ 支援内容の例です。実際の内容は、ヒアリングのうえで設計します。
-          </p>
-        </ScrollFadeIn>
-      </div>
-    </section>
+          </g>
+        ))}
+
+        {/* 底辺＝AIの活用 */}
+        <path d={`M${200 - half(356)} 356 L${200 + half(356)} 356 L370 416 L30 416 Z`} fill={ink} />
+        <text x="200" y="380" textAnchor="middle" fill="#e8dfc9" fontSize="7.5" letterSpacing="3" style={{ fontFamily: en, fontWeight: 600 }}>
+          AI ENABLEMENT
+        </text>
+        <text x="200" y="401" textAnchor="middle" fill="#ffffff" fontSize="14" letterSpacing="4" style={{ fontFamily: jp }}>
+          AIの活用
+        </text>
+      </svg>
+    </figure>
   );
 }
 
 function Areas() {
   return (
-    <section className="py-[90px] md:py-[130px] px-6 md:px-[60px] bg-[#faf8f3]">
-      <div className="max-w-[1000px] mx-auto">
-        <ScrollFadeIn>
-          <SectionLabel>支援領域</SectionLabel>
-          <Heading>経営の困りごとを、丸ごと引き受けます。</Heading>
-          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#123563]/15 border border-[#123563]/15 list-none m-0 p-0">
-            {areas.map((area) => {
-              const Icon = area.icon;
-              return (
-                <li
-                  key={area.name}
-                  className={`relative flex flex-col items-center justify-center gap-3 p-2 md:p-5 min-h-[120px] text-center ${
-                    area.studentStrength ? "bg-[#123563] text-white" : "bg-[#faf8f3] text-[#123563]"
-                  }`}
-                >
-                  {area.studentStrength && (
-                    <Star
-                      size={14}
-                      className="absolute top-2.5 right-2.5 text-[#e8dfc9] fill-[#e8dfc9]"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <Icon size={26} strokeWidth={1.5} aria-hidden="true" />
-                  <p className="text-[13px] md:text-[15px] font-medium leading-[1.5] m-0" style={serifFont}>
-                    {area.name}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="flex items-center gap-2 mt-4 text-[14px] text-[#1c1e2b]/75" style={serifFont}>
-            <Star size={14} className="text-[#123563] fill-[#123563] shrink-0" aria-hidden="true" />
-            北大生チームが特に得意とする領域
-          </p>
-          <p className="mt-2 text-[14px] md:text-[15px] text-[#123563]" style={serifFont}>
-            ここにないテーマも、チームを組んで支援します。
-          </p>
-        </ScrollFadeIn>
-      </div>
-    </section>
-  );
-}
-
-function Values() {
-  return (
     <section className="py-[90px] md:py-[130px] px-6 md:px-[60px] bg-white">
       <div className="max-w-[1000px] mx-auto">
         <ScrollFadeIn>
-          <SectionLabel>選ばれる理由</SectionLabel>
+          <SectionLabel>お任せいただけること</SectionLabel>
           <Heading>
-            育てる事業を持つ、
+            事業と組織の両面から、
             <br />
-            コンサルティングだからできること。
+            新しい試みのプロジェクトを引き受けます。
           </Heading>
-          <ul className="grid md:grid-cols-3 gap-10 list-none m-0 p-0">
-            {values.map((value) => (
-              <li key={value.name} className="flex flex-col items-center text-center gap-3">
-                <IconCircle icon={value.icon} size="lg" dark={false} />
-                <p className="text-[18px] font-medium text-[#123563] m-0" style={serifFont}>
-                  {value.name}
+          <Lead>
+            やりたいことはあるのに、社内に前例がなく、任せられる人がいない。そんなテーマを引き受け、社長・社員・若手を巻き込みながら形にします。事業の勝ち筋を描くことと、それを実行できる組織を整えること。この2つを分けずに扱います。
+          </Lead>
+          <AreasDiagram />
+          <div className="grid md:grid-cols-2 gap-x-10 gap-y-10">
+            <AreaColumn title="事業側" direction="外に向かう仕事（顧客・市場・競合）" areas={businessAreas} />
+            <AreaColumn title="組織側" direction="内に向かう仕事（社員・チーム・仕組み）" areas={organizationAreas} />
+          </div>
+          <div className="mt-10 bg-[#123563] text-white p-6 md:p-8">
+            <div className="flex items-center gap-4 mb-5">
+              <IconCircle icon={Bot} />
+              <div>
+                <p className="text-[18px] font-medium m-0" style={serifFont}>
+                  AIの活用
                 </p>
-                <p className="text-[14px] leading-[1.8] text-[#1c1e2b]/75 m-0" style={serifFont}>
-                  {value.detail}
+                <p className="text-[13px] text-[#e8dfc9] m-0" style={serifFont}>
+                  事業側と組織側の両方にまたがるテーマ
                 </p>
-              </li>
-            ))}
-          </ul>
+              </div>
+            </div>
+            <div className="grid md:grid-cols-2 gap-x-10 gap-y-5">
+              {aiUses.map((use) => (
+                <div key={use.side} className="border-t border-white/30 pt-4">
+                  <p className="text-[15px] font-medium text-[#e8dfc9] mb-1" style={serifFont}>
+                    {use.side}
+                  </p>
+                  <p className="text-[14px] leading-[1.8] text-white/85 m-0" style={serifFont}>
+                    {use.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </ScrollFadeIn>
       </div>
     </section>
   );
 }
 
-function Flow() {
+function Process() {
   return (
     <section className="py-[90px] md:py-[130px] px-6 md:px-[60px] bg-[#faf8f3]">
       <div className="max-w-[1000px] mx-auto">
         <ScrollFadeIn>
-          <SectionLabel>ご相談の流れ</SectionLabel>
-          <Heading>決まったメニューはありません。まずは、お話を聞かせてください。</Heading>
-          <ol className="grid md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-start gap-3 md:gap-2 list-none m-0 p-0">
-            {flow.map((step, i) => (
+          <SectionLabel>進め方</SectionLabel>
+          <Heading>最初の3か月で、戦略とロードマップをつくります。</Heading>
+          <Lead>次の5つをまとめ、その後の進め方を一緒に決めます。4か月目からは、決めた計画の実行に入ります。</Lead>
+          <ol className="grid md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] items-start gap-3 md:gap-2 list-none m-0 p-0">
+            {steps.map((step, i) => (
               <li key={step.name} className="contents">
                 <div className="flex md:flex-col items-center md:text-center gap-4 md:gap-3">
                   <IconCircle icon={step.icon} dark={false} />
@@ -388,45 +394,146 @@ function Flow() {
                     <p className="text-[12px] tracking-[0.2em] text-[#8b2500] mb-1" style={interFont}>
                       {`STEP ${i + 1}`}
                     </p>
-                    <p className="text-[16px] font-medium text-[#123563] mb-1" style={serifFont}>
+                    <p className="text-[16px] font-medium text-[#123563] m-0" style={serifFont}>
                       {step.name}
-                    </p>
-                    <p className="text-[14px] text-[#1c1e2b]/75 m-0" style={serifFont}>
-                      {step.detail}
                     </p>
                   </div>
                 </div>
-                {i < flow.length - 1 && <FlowArrow dark={false} className="ml-3 md:ml-0 md:mt-3.5" />}
+                {i < steps.length - 1 && <FlowArrow dark={false} className="ml-3 md:ml-0 md:mt-3.5" />}
               </li>
             ))}
           </ol>
+          <div className="mt-14 md:mt-16 border-l-2 border-[#8b2500] pl-6">
+            <p className="text-[20px] md:text-[26px] leading-[1.7] tracking-[0.04em] text-[#123563] mb-4" style={serifFont}>
+              答えのない問いを、一緒に考え、
+              <br className="md:hidden" />
+              一緒に実行する。
+            </p>
+            <p className="max-w-[720px] text-[15px] leading-[2] text-[#1c1e2b]/80 m-0" style={serifFont}>
+              助言だけで終わらせず、実行まで入ります。ゴールは、私たちがいなくても回る状態です。そのために、ノウハウはすべてお渡しし、動かせる人を社内に残します。必要な場面では、基準を満たした若手人材がプロジェクトに加わります。
+            </p>
+          </div>
         </ScrollFadeIn>
       </div>
     </section>
   );
 }
 
-function Faq() {
+function Cases() {
+  const rows: { label: string; key: "issue" | "action" | "result" }[] = [
+    { label: "課題", key: "issue" },
+    { label: "やったこと", key: "action" },
+    { label: "結果", key: "result" },
+  ];
   return (
-    <section className="py-[90px] md:py-[130px] px-6 md:px-[60px] bg-white">
-      <div className="max-w-[800px] mx-auto">
+    <section className="py-[90px] md:py-[130px] px-6 md:px-[60px] bg-[#123563]">
+      <div className="max-w-[1000px] mx-auto">
         <ScrollFadeIn>
-          <SectionLabel>よくあるご質問</SectionLabel>
-          <dl className="m-0 border-t border-[#123563]/15">
-            {faqs.map((faq) => (
-              <div key={faq.q} className="py-6 border-b border-[#123563]/15">
-                <dt className="text-[16px] font-medium text-[#123563] mb-2" style={serifFont}>
-                  {faq.q}
-                </dt>
-                <dd className="m-0 text-[14px] leading-[1.9] text-[#1c1e2b]/80" style={serifFont}>
-                  {faq.a}
-                </dd>
-              </div>
+          <SectionLabel dark>事例</SectionLabel>
+          <h2
+            className="text-2xl md:text-[32px] font-normal leading-[1.6] tracking-[0.04em] mb-10 md:mb-14 text-white"
+            style={serifFont}
+          >
+            領域ごとの事例
+          </h2>
+          <ul className="list-none m-0 p-0 border-t border-white/30">
+            {cases.map((item) => (
+              <li key={item.theme} className="py-8 border-b border-white/20">
+                <p className="text-[13px] tracking-[0.1em] text-[#e8dfc9] mb-2" style={serifFont}>
+                  {item.area}
+                </p>
+                <p className="text-[17px] md:text-[19px] font-medium leading-[1.6] text-white mb-5" style={serifFont}>
+                  {item.client}
+                  <span className="mx-2 text-white/40">｜</span>
+                  {item.theme}
+                </p>
+                <dl className="grid md:grid-cols-[110px_1fr] gap-x-4 gap-y-1 md:gap-y-3 m-0">
+                  {rows
+                    .filter((row) => item[row.key] !== null)
+                    .map((row) => (
+                    <div key={row.key} className="contents">
+                      <dt className="text-[13px] text-[#e8dfc9] mt-2 md:mt-0" style={serifFont}>
+                        {row.label}
+                      </dt>
+                      <dd className="m-0 text-[14px] md:text-[15px] leading-[1.9] text-white/85" style={serifFont}>
+                        {item[row.key]}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
             ))}
-          </dl>
-          <p className="mt-8 text-[12px] leading-[1.8] text-[#1c1e2b]/70" style={serifFont}>
-            「100億宣言」は中小企業庁・中小企業基盤整備機構の制度です。当社は同制度の運営主体ではありません。
-          </p>
+          </ul>
+        </ScrollFadeIn>
+      </div>
+    </section>
+  );
+}
+
+function Person() {
+  return (
+    <section id="fujino" className="py-[90px] md:py-[130px] px-6 md:px-[60px] bg-white">
+      <div className="max-w-[1000px] mx-auto">
+        <ScrollFadeIn>
+          <SectionLabel>担当者</SectionLabel>
+          <div className="flex flex-col md:flex-row items-start gap-8 md:gap-12 mb-14 md:mb-16">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/fujino.webp"
+              alt="藤野 悠生"
+              className="w-[160px] h-[200px] md:w-[200px] md:h-[250px] object-cover shrink-0"
+            />
+            <div>
+              <h2 className="text-[28px] md:text-[34px] font-normal tracking-[0.08em] text-[#123563] mb-1" style={serifFont}>
+                藤野 悠生
+              </h2>
+              <p className="text-[13px] tracking-[0.1em] text-[#1c1e2b]/60 mb-5" style={serifFont}>
+                ふじの ゆうき ／ 株式会社サムライウタリ 代表取締役
+              </p>
+              <p className="max-w-[560px] text-[15px] md:text-[16px] leading-[2] text-[#1c1e2b]/80 m-0" style={serifFont}>
+                戦略づくりから実行まで、藤野が担当します。自分でも会社を経営しながら、大学生・若手社会人向けの勉強会を続けています。
+              </p>
+            </div>
+          </div>
+          <ol className="list-none m-0 p-0 border-t border-[#123563]/15">
+            {career.map((chapter, i) => (
+              <li key={chapter.title} className="grid md:grid-cols-[72px_1fr] gap-2 md:gap-6 py-9 border-b border-[#123563]/15">
+                <p className="text-[32px] leading-none text-[#8b2500] m-0" style={serifFont}>
+                  {i + 1}
+                </p>
+                <div>
+                  <p className="text-[13px] tracking-[0.15em] text-[#8b2500] mb-2" style={serifFont}>
+                    {chapter.label}
+                  </p>
+                  <h3 className="text-[18px] md:text-[21px] font-medium leading-[1.6] text-[#123563] mb-4" style={serifFont}>
+                    {chapter.title}
+                    {chapter.period && (
+                      <span className="ml-3 text-[13px] font-normal text-[#1c1e2b]/60">{chapter.period}</span>
+                    )}
+                  </h3>
+                  {chapter.body.map((text) => (
+                    <p key={text} className="text-[14px] md:text-[15px] leading-[2] text-[#1c1e2b]/80 mb-3" style={serifFont}>
+                      {text}
+                    </p>
+                  ))}
+                  {chapter.points && (
+                    <ul className="list-disc pl-5 my-3 space-y-1.5">
+                      {chapter.points.map((point) => (
+                        <li key={point} className="text-[14px] md:text-[15px] leading-[1.9] text-[#1c1e2b]/80" style={serifFont}>
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {chapter.after && (
+                    <p className="text-[14px] md:text-[15px] leading-[2] text-[#1c1e2b]/80 m-0" style={serifFont}>
+                      {chapter.after}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
         </ScrollFadeIn>
       </div>
     </section>
@@ -437,14 +544,10 @@ export function ConsultingLp() {
   return (
     <>
       <LpHero />
-      <DeclarationData />
-      <Walls />
-      <TeamStructure />
-      <Examples />
       <Areas />
-      <Values />
-      <Flow />
-      <Faq />
+      <Process />
+      <Cases />
+      <Person />
     </>
   );
 }
