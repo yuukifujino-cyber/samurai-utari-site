@@ -109,6 +109,14 @@ const cases: { area: string; client: string; theme: string; issue: string; actio
     result: "これまでに伴走した大学生・若手社会人は100名超。",
   },
   {
+    area: "AIの活用（研修）",
+    client: "中堅ベンチャーのコンサルティング会社",
+    theme: "社内DXを担う人材を育てる研修",
+    issue: "全社方針として社内のDXを進めたかったが、推進を担える担当者がいなかった。",
+    action: "全8回・16時間の研修を設計・実施。受講者が実際に動くツールを完成させるところまで伴走した。",
+    result: null,
+  },
+  {
     area: "AIの活用（組織側）",
     client: "ライブ配信事務所グループ",
     theme: "経営指標の自動集計",
