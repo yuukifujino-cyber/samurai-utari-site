@@ -28,12 +28,12 @@ export function Contact() {
           お待ちしています。
         </h2>
         <p
-          className="text-sm md:text-[15px] text-white/60 mb-14 leading-[2]"
+          className="text-sm md:text-[15px] text-white/70 mb-14 leading-[2] [word-break:auto-phrase]"
           style={{ fontFamily: 'var(--font-noto-serif), "Noto Serif JP", serif' }}
         >
-          採用・育成、AI導入・定着、販路拡大、組織づくり。
+          事業開発、マーケティング・営業、組織・人事、採用・育成、AIの活用。
           <br className="md:hidden" />
-          領域を問わず、丸ごとご相談ください。
+          テーマが固まっていない段階でも、お気軽にご相談ください。
         </p>
       </ScrollFadeIn>
       <ScrollFadeIn>
