@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   Bot,
   ChartColumn,
+  ChevronDown,
   Compass,
   Lightbulb,
   ListChecks,
@@ -498,7 +499,7 @@ function Person() {
       <div className="max-w-[1000px] mx-auto">
         <ScrollFadeIn>
           <SectionLabel>PM・コンサルタント</SectionLabel>
-          <div className="flex flex-col md:flex-row items-start gap-8 md:gap-12 mb-14 md:mb-16">
+          <div className="flex flex-col md:flex-row items-start gap-8 md:gap-12">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/photos/fujino.webp"
@@ -515,62 +516,59 @@ function Person() {
               <p className="max-w-[560px] text-[15px] md:text-[16px] leading-[2] text-[#1c1e2b]/80 mb-5 [word-break:auto-phrase]" style={serifFont}>
                 3つの経験から培った力で、プロジェクトを動かします。
               </p>
-              <dl className="max-w-[600px] m-0 border-t border-[#123563]/15">
-                {strengths.map((item) => (
-                  <div
-                    key={item.label}
-                    className="py-4 border-b border-[#123563]/15 last:border-b-0"
-                  >
-                    <dt className="text-[15px] md:text-[16px] font-medium tracking-[0.06em] text-[#123563] mb-1" style={serifFont}>
-                      {item.label}
-                    </dt>
-                    <dd className="m-0 text-[14px] md:text-[15px] leading-[1.9] text-[#1c1e2b]/75 [word-break:auto-phrase]" style={serifFont}>
-                      {item.body}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="max-w-[600px] border-t border-[#123563]/15">
+                {strengths.map((item, i) => {
+                  const chapter = career[i];
+                  return (
+                    <details key={item.label} className="group border-b border-[#123563]/15 last:border-b-0">
+                      <summary className="flex items-start gap-4 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                        <div className="flex-1">
+                          <p className="text-[15px] md:text-[16px] font-medium tracking-[0.06em] text-[#123563] mb-1" style={serifFont}>
+                            {item.label}
+                          </p>
+                          <p className="m-0 text-[14px] md:text-[15px] leading-[1.9] text-[#1c1e2b]/75" style={serifFont}>
+                            {item.body}
+                          </p>
+                        </div>
+                        <span className="shrink-0 mt-1 flex items-center gap-1.5 text-[12px] tracking-[0.1em] text-[#8b2500]" style={serifFont}>
+                          <span className="group-open:hidden">詳しく</span>
+                          <span className="hidden group-open:inline">閉じる</span>
+                          <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" aria-hidden />
+                        </span>
+                      </summary>
+                      <div className="pb-6 pl-4 border-l-2 border-[#8b2500]/60">
+                        <p className="text-[15px] md:text-[16px] font-medium leading-[1.7] text-[#123563] mb-3" style={serifFont}>
+                          {chapter.title}
+                          {chapter.period && (
+                            <span className="ml-3 text-[12px] font-normal text-[#1c1e2b]/60">{chapter.period}</span>
+                          )}
+                        </p>
+                        {chapter.body.map((text) => (
+                          <p key={text} className="text-[14px] leading-[1.9] text-[#1c1e2b]/80 mb-3 last:mb-0" style={serifFont}>
+                            {text}
+                          </p>
+                        ))}
+                        {chapter.points && (
+                          <ul className="list-disc pl-5 my-3 space-y-1.5">
+                            {chapter.points.map((point) => (
+                              <li key={point} className="text-[14px] leading-[1.8] text-[#1c1e2b]/80" style={serifFont}>
+                                {point}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {chapter.after && (
+                          <p className="text-[14px] leading-[1.9] text-[#1c1e2b]/80 m-0" style={serifFont}>
+                            {chapter.after}
+                          </p>
+                        )}
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
             </div>
           </div>
-          <ol className="list-none m-0 p-0 border-t border-[#123563]/15">
-            {career.map((chapter, i) => (
-              <li key={chapter.title} className="grid md:grid-cols-[72px_1fr] gap-2 md:gap-6 py-9 border-b border-[#123563]/15">
-                <p className="text-[32px] leading-none text-[#8b2500] m-0" style={serifFont}>
-                  {i + 1}
-                </p>
-                <div>
-                  <p className="text-[13px] tracking-[0.15em] text-[#8b2500] mb-2" style={serifFont}>
-                    {chapter.label}
-                  </p>
-                  <h3 className="text-[18px] md:text-[21px] font-medium leading-[1.6] text-[#123563] mb-4" style={serifFont}>
-                    {chapter.title}
-                    {chapter.period && (
-                      <span className="ml-3 text-[13px] font-normal text-[#1c1e2b]/60">{chapter.period}</span>
-                    )}
-                  </h3>
-                  {chapter.body.map((text) => (
-                    <p key={text} className="text-[14px] md:text-[15px] leading-[2] text-[#1c1e2b]/80 mb-3" style={serifFont}>
-                      {text}
-                    </p>
-                  ))}
-                  {chapter.points && (
-                    <ul className="list-disc pl-5 my-3 space-y-1.5">
-                      {chapter.points.map((point) => (
-                        <li key={point} className="text-[14px] md:text-[15px] leading-[1.9] text-[#1c1e2b]/80" style={serifFont}>
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {chapter.after && (
-                    <p className="text-[14px] md:text-[15px] leading-[2] text-[#1c1e2b]/80 m-0" style={serifFont}>
-                      {chapter.after}
-                    </p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
         </ScrollFadeIn>
       </div>
     </section>
