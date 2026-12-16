@@ -70,7 +70,7 @@ const steps: { icon: LucideIcon; name: string }[] = [
 const cases: { area: string; client: string; theme: string; issue: string; action: string; result: string | null }[] = [
   {
     area: "事業開発",
-    client: "人材育成・出版の大手企業（年商200億円規模）",
+    client: "人材育成・出版の大手企業",
     theme: "新規事業2テーマの顧客ニーズ検証",
     issue: "中期経営計画で成長戦略の要に据えた新規事業を、社長直下のチームで管理職が中心となって検討していた。ただ、2つのテーマとも、顧客の課題と解決策が仮説のままだった。",
     action: "使い手と買い手それぞれへのインタビューを設計し、想定顧客24名にヒアリング。結果を分析して報告書にまとめた。",
@@ -78,7 +78,7 @@ const cases: { area: string; client: string; theme: string; issue: string; actio
   },
   {
     area: "マーケティング・営業",
-    client: "太陽光発電の施工・販売会社（年商60億円規模）",
+    client: "中堅の太陽光発電の施工・販売会社",
     theme: "Web集客をゼロから立ち上げ",
     issue: "営業は訪問販売が中心で、Webから見込み客を獲得し、成約につなげた実績がなかった。",
     action: "Google・Yahoo・Metaの広告を責任者として運用。訴求案、LP、ABテストまで担当。",
@@ -90,7 +90,7 @@ const cases: { area: string; client: string; theme: string; issue: string; actio
     theme: "単線型から複線型へのキャリアパス改革",
     issue: "管理職に昇進する以外のキャリアの道がなく、出世を望まない技術職が生まれていた。",
     action: "管理職以外の道も選べるよう、キャリアパスを単線型から複線型に転換。あわせて各等級に求めるスキル要件を整理し、必要な研修まで拡充した。",
-    result: "約1年で、制度の切り替えと教育の整備の段階まで進めた。",
+    result: "約1年で、新しい制度と教育の仕組みを整備。現在は試験的に運用しながら、切り替えを進めている。",
   },
   {
     area: "採用・育成（採用）",
@@ -473,11 +473,11 @@ function Cases() {
 const strengths = [
   {
     label: "実行力",
-    body: "大学卒業後すぐに独立。自ら事業を立ち上げ、動かしてきました。",
+    body: "大学卒業後すぐに独立。起業家として自ら事業を立ち上げ、動かしてきました。",
   },
   {
     label: "論理的思考力",
-    body: "コンサルティングファームとの協業を通じて磨いてきました。",
+    body: "東京のコンサルティングファームとの協業を通じて、磨いてきました。",
   },
   {
     label: "若手育成・マネジメント",
