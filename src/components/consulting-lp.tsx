@@ -97,9 +97,9 @@ const cases: { area: string; client: string; theme: string; issue: string; actio
     area: "採用・育成",
     client: "自動車メーカーのグループ会社",
     theme: "新卒採用の戦略設計",
-    issue: "採用の進め方が部門ごとに分かれ、全体が見えていなかった。",
+    issue: "前年度から新卒の入社数が減っていたものの、採用の戦略や対策を打てていなかった。",
     action: "各部門へのヒアリングで採用の流れを見える化。求める人物像と採用基準を整理し、市場と競合の調査をもとに施策プランを設計。",
-    result: null,
+    result: "人事部がプランをもとに、現場での施策を進めている。",
   },
   {
     area: "採用・育成",
