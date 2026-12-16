@@ -70,26 +70,26 @@ const steps: { icon: LucideIcon; name: string }[] = [
 const cases: { area: string; client: string; theme: string; issue: string; action: string; result: string | null }[] = [
   {
     area: "事業開発",
-    client: "人材育成・出版の大手企業",
+    client: "人材育成・出版の大手企業（年商200億円規模）",
     theme: "新規事業2テーマの顧客ニーズ検証",
-    issue: "トップダウンで始まった新規事業2テーマで、顧客の課題と解決策が仮説のままだった。",
+    issue: "中期経営計画で成長戦略の要に据えた新規事業を、社長直下のチームで管理職が中心となって検討していた。ただ、2つのテーマとも、顧客の課題と解決策が仮説のままだった。",
     action: "使い手と買い手それぞれへのインタビューを設計し、想定顧客24名にヒアリング。結果を分析して報告書にまとめた。",
     result: "2テーマそれぞれの、狙うべき顧客と導入の進め方を提言。競合の分析と合わせて、役員合宿の討議資料になった。",
   },
   {
     area: "マーケティング・営業",
-    client: "太陽光発電の施工・販売会社",
-    theme: "Web広告による集客",
-    issue: "Webからの問い合わせを増やしたかった。",
+    client: "太陽光発電の施工・販売会社（年商60億円規模）",
+    theme: "Web集客をゼロから立ち上げ",
+    issue: "営業は訪問販売が中心で、Webから見込み客を獲得し、成約につなげた実績がなかった。",
     action: "Google・Yahoo・Metaの広告を責任者として運用。訴求案、LP、ABテストまで担当。",
-    result: null,
+    result: "Webで見込み客を獲得し、成約まで至る事例をゼロからつくった。",
   },
   {
     area: "組織・人事の設計",
     client: "サイン・看板の大手メーカー",
-    theme: "中期経営計画と連動した人事・教育制度の改革",
-    issue: "中期経営計画に合わせて、人事制度と教育の仕組みを見直す必要があった。",
-    action: "PMOとして全体を進行。等級・評価・報酬制度の現状との差の分析、改革ロードマップ、新しいキャリアコースの設計、学習ロードマップの設計を担当。",
+    theme: "単線型から複線型へのキャリアパス改革",
+    issue: "管理職に昇進する以外のキャリアの道がなく、出世を望まない技術職が生まれていた。",
+    action: "管理職以外の道も選べるよう、キャリアパスを単線型から複線型に転換。あわせて各等級に求めるスキル要件を整理し、必要な研修まで拡充した。",
     result: "約1年で、制度の切り替えと教育の整備の段階まで進めた。",
   },
   {
@@ -455,7 +455,7 @@ function Cases() {
                       <dt className="text-[13px] text-[#e8dfc9] mt-2 md:mt-0" style={serifFont}>
                         {row.label}
                       </dt>
-                      <dd className="m-0 text-[14px] md:text-[15px] leading-[1.9] text-white/85" style={serifFont}>
+                      <dd className="m-0 text-[14px] md:text-[15px] leading-[1.9] text-white/85 [word-break:auto-phrase]" style={serifFont}>
                         {item[row.key]}
                       </dd>
                     </div>
