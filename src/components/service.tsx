@@ -91,7 +91,7 @@ export function Service() {
                 コンサルティング事業
               </p>
               <p className="text-[14px] leading-[1.8] text-white/80 group-hover:text-[#123563] mb-5" style={serifFont}>
-                地方国公立大の学生チームが動く、経営支援
+                戦略から実行まで一気通貫で支援する、経営企画支援
               </p>
               <span
                 className="text-[13px] tracking-[0.1em] text-[#e8dfc9] group-hover:text-[#123563] underline underline-offset-4"
