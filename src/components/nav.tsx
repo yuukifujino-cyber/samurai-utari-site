@@ -10,7 +10,7 @@ const serifFont = { fontFamily: 'var(--font-noto-serif), "Noto Serif JP", serif'
 type NavChild = { jp: string; href?: string; note?: string };
 
 const serviceChildren: NavChild[] = [
-  { jp: "コンサルティング事業", href: "/consulting" },
+  { jp: "経営企画支援", href: "/consulting" },
   { jp: "人材教育事業", note: "Coming Soon" },
 ];
 

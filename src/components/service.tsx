@@ -6,7 +6,7 @@ import { FlowArrow, IconCircle, interFont, serifFont } from "./ui-parts";
 
 const businessMap: { icon: LucideIcon; name: string; detail: string }[] = [
   { icon: GraduationCap, name: "人材教育事業", detail: "地方国公立大生が、実学で経営を学ぶ" },
-  { icon: Handshake, name: "コンサルティング事業", detail: "社長の右腕として伴走する" },
+  { icon: Handshake, name: "経営企画支援", detail: "新しい試みを、戦略から実行まで引き受ける" },
   { icon: Building2, name: "地方企業", detail: "経営が前に進む" },
 ];
 
@@ -88,10 +88,10 @@ export function Service() {
                 For Companies
               </p>
               <p className="text-[22px] font-medium text-white group-hover:text-[#123563] mb-2" style={serifFont}>
-                コンサルティング事業
+                経営企画支援
               </p>
               <p className="text-[14px] leading-[1.8] text-white/80 group-hover:text-[#123563] mb-5" style={serifFont}>
-                戦略から実行まで一気通貫で支援する、経営企画支援
+                新しい試みのプロジェクトを、戦略から実行まで一気通貫で支援
               </p>
               <span
                 className="text-[13px] tracking-[0.1em] text-[#e8dfc9] group-hover:text-[#123563] underline underline-offset-4"
