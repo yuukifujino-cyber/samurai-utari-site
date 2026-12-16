@@ -409,7 +409,7 @@ function Process() {
               <br className="md:hidden" />
               一緒に実行する。
             </p>
-            <p className="max-w-[720px] text-[15px] leading-[2] text-[#1c1e2b]/80 m-0" style={serifFont}>
+            <p className="max-w-[720px] text-[15px] leading-[2] text-[#1c1e2b]/80 m-0 [word-break:auto-phrase]" style={serifFont}>
               助言だけで終わらせず、実行まで入ります。ゴールは、私たちがいなくても回る状態です。そのために、ノウハウはすべてお渡しし、動かせる人を社内に残します。必要な場面では、基準を満たした若手人材がプロジェクトに加わります。
             </p>
           </div>
@@ -470,12 +470,27 @@ function Cases() {
   );
 }
 
+const strengths = [
+  {
+    label: "実行力",
+    body: "大学卒業後すぐに独立。自ら事業を立ち上げ、動かしてきました。",
+  },
+  {
+    label: "論理的思考力",
+    body: "コンサルティングファームとの協業を通じて磨いてきました。",
+  },
+  {
+    label: "若手育成・マネジメント",
+    body: "独立以来6年間、地方大学生の起業・キャリア支援を続けています。",
+  },
+];
+
 function Person() {
   return (
     <section id="fujino" className="py-[90px] md:py-[130px] px-6 md:px-[60px] bg-white">
       <div className="max-w-[1000px] mx-auto">
         <ScrollFadeIn>
-          <SectionLabel>担当者</SectionLabel>
+          <SectionLabel>PM・コンサルタント</SectionLabel>
           <div className="flex flex-col md:flex-row items-start gap-8 md:gap-12 mb-14 md:mb-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -487,12 +502,27 @@ function Person() {
               <h2 className="text-[28px] md:text-[34px] font-normal tracking-[0.08em] text-[#123563] mb-1" style={serifFont}>
                 藤野 悠生
               </h2>
-              <p className="text-[13px] tracking-[0.1em] text-[#1c1e2b]/60 mb-5" style={serifFont}>
+              <p className="text-[13px] tracking-[0.1em] text-[#1c1e2b]/60 mb-5 [word-break:auto-phrase]" style={serifFont}>
                 ふじの ゆうき ／ 株式会社サムライウタリ 代表取締役
               </p>
-              <p className="max-w-[560px] text-[15px] md:text-[16px] leading-[2] text-[#1c1e2b]/80 m-0" style={serifFont}>
-                戦略づくりから実行まで、藤野が担当します。自分でも会社を経営しながら、大学生・若手社会人向けの勉強会を続けています。
+              <p className="max-w-[560px] text-[15px] md:text-[16px] leading-[2] text-[#1c1e2b]/80 mb-5 [word-break:auto-phrase]" style={serifFont}>
+                3つの経験から培った力で、プロジェクトを動かします。
               </p>
+              <dl className="max-w-[600px] m-0 border-t border-[#123563]/15">
+                {strengths.map((item) => (
+                  <div
+                    key={item.label}
+                    className="py-4 border-b border-[#123563]/15 last:border-b-0"
+                  >
+                    <dt className="text-[15px] md:text-[16px] font-medium tracking-[0.06em] text-[#123563] mb-1" style={serifFont}>
+                      {item.label}
+                    </dt>
+                    <dd className="m-0 text-[14px] md:text-[15px] leading-[1.9] text-[#1c1e2b]/75 [word-break:auto-phrase]" style={serifFont}>
+                      {item.body}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
           <ol className="list-none m-0 p-0 border-t border-[#123563]/15">
