@@ -93,7 +93,7 @@ const cases: { area: string; client: string; theme: string; issue: string; actio
     result: "約1年で、新しい制度と教育の仕組みを整備。現在は試験的に運用しながら、切り替えを進めている。",
   },
   {
-    area: "採用・育成（採用）",
+    area: "採用・育成",
     client: "自動車メーカーのグループ会社",
     theme: "新卒採用の戦略設計",
     issue: "採用の進め方が部門ごとに分かれ、全体が見えていなかった。",
@@ -101,15 +101,15 @@ const cases: { area: string; client: string; theme: string; issue: string; actio
     result: null,
   },
   {
-    area: "採用・育成（育成）",
-    client: "自社の教育事業（北海道）",
+    area: "採用・育成",
+    client: "経営・ファイナンスを学ぶ教育事業（北海道拠点）",
     theme: "大学生・若手社会人の育成",
     issue: "地方には、学生が起業・経営などのビジネススキルや、将来のキャリア設計を学べる場がほとんどない。",
     action: "経営の基礎、ファイナンス、キャリア設計のプログラムを提供し、一人ひとりにコーチング。運営チーム4名のマネジメントも担当。",
     result: "これまでに支援した大学生・若手社会人は約500名。",
   },
   {
-    area: "AIの活用（研修）",
+    area: "AIの活用",
     client: "中堅ベンチャーのコンサルティング会社",
     theme: "社内DXを担う人材を育てる研修",
     issue: "全社方針として社内のDXを進めたかったが、推進を担える担当者がいなかった。",
@@ -117,7 +117,7 @@ const cases: { area: string; client: string; theme: string; issue: string; actio
     result: null,
   },
   {
-    area: "AIの活用（組織側）",
+    area: "AIの活用",
     client: "ライブ配信事務所グループ",
     theme: "経営管理ダッシュボードの開発",
     issue: "月次の集計に毎回4時間かかり、経営判断に使う数字がすぐに見られなかった。",
@@ -450,9 +450,9 @@ function Cases() {
                   {item.area}
                 </p>
                 <p className="text-[17px] md:text-[19px] font-medium leading-[1.6] text-white mb-5" style={serifFont}>
-                  {item.client}
-                  <span className="mx-2 text-white/40">｜</span>
-                  {item.theme}
+                  <span className="block md:inline">{item.client}</span>
+                  <span className="hidden md:inline mx-2 text-white/40">｜</span>
+                  <span className="block md:inline">{item.theme}</span>
                 </p>
                 <dl className="grid md:grid-cols-[110px_1fr] gap-x-4 gap-y-1 md:gap-y-3 m-0">
                   {rows

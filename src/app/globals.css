@@ -34,6 +34,8 @@
 }
 
 body {
+  /* 日本語を文節単位で折り返し、単語の途中で改行しない（対応ブラウザのみ） */
+  word-break: auto-phrase;
   background: var(--bg-primary);
   color: var(--text-primary);
 }
