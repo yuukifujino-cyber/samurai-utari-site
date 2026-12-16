@@ -113,7 +113,7 @@ const cases: { area: string; client: string; theme: string; issue: string; actio
     client: "中堅ベンチャーのコンサルティング会社",
     theme: "社内DXを担う人材を育てる研修",
     issue: "全社方針として社内のDXを進めたかったが、推進を担える担当者がいなかった。",
-    action: "全8回・16時間の研修を設計・実施。受講者が実際に動くツールを完成させるところまで伴走した。",
+    action: "社内でDXを推進する人材を育てるための研修を設計し、実施した。",
     result: null,
   },
   {
