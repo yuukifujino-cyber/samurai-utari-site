@@ -479,6 +479,11 @@ function Cases() {
   );
 }
 
+const education = [
+  "広島大学 経済学部 卒業",
+  "東京大学 松尾・岩澤研究室「AXエバンジェリスト講座（AXEL）」修了（2026年12月）",
+];
+
 const strengths = [
   {
     label: "実行力",
@@ -511,9 +516,16 @@ function Person() {
               <h2 className="text-[28px] md:text-[34px] font-normal tracking-[0.08em] text-[#123563] mb-1" style={serifFont}>
                 藤野 悠生
               </h2>
-              <p className="text-[13px] tracking-[0.1em] text-[#1c1e2b]/60 mb-5 [word-break:auto-phrase]" style={serifFont}>
+              <p className="text-[13px] tracking-[0.1em] text-[#1c1e2b]/60 mb-3 [word-break:auto-phrase]" style={serifFont}>
                 ふじの ゆうき ／ 株式会社サムライウタリ 代表取締役
               </p>
+              <ul className="list-none m-0 mb-6 p-0 space-y-1">
+                {education.map((line) => (
+                  <li key={line} className="text-[13px] leading-[1.8] text-[#1c1e2b]/70" style={serifFont}>
+                    {line}
+                  </li>
+                ))}
+              </ul>
               <p className="max-w-[560px] text-[15px] md:text-[16px] leading-[2] text-[#1c1e2b]/80 mb-5 [word-break:auto-phrase]" style={serifFont}>
                 3つの経験から培った力で、プロジェクトを動かします。
               </p>
