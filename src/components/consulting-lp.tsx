@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
+  ArrowRight,
   Bot,
   ChartColumn,
   ChevronDown,
@@ -581,6 +582,16 @@ function Person() {
                   );
                 })}
               </div>
+              <a
+                href="https://youcandoit.jp/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 mt-6 text-[14px] tracking-[0.04em] text-[#123563] underline underline-offset-4 decoration-[#123563]/30 hover:decoration-[#123563] transition-colors"
+                style={serifFont}
+              >
+                藤野の経歴と、これまでの仕事を詳しく見る
+                <ArrowRight className="w-4 h-4" aria-hidden />
+              </a>
             </div>
           </div>
         </ScrollFadeIn>
