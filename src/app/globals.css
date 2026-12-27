@@ -1,7 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", "Noto Sans JP", sans-serif;
+  --font-sans: "Inter Variable", "Inter", "Noto Sans JP Variable", "Noto Sans JP", sans-serif;
+}
+
+:root {
+  --font-inter: "Inter Variable", "Inter";
+  --font-noto: "Noto Sans JP Variable", "Noto Sans JP";
+  --font-noto-serif: "Noto Serif JP";
 }
 
 :root {
