@@ -305,7 +305,7 @@ export function AxLp() {
           </ScrollFadeIn>
           <ScrollFadeIn className="cause">
             <span className="tag">共通の原因</span>
-            <p>道具の問題ではありません。始める前に「誰が本番を決めるか」と「何をもって合格とするか」が決まっていないことです。</p>
+            <p>道具の問題ではありません。始める前に「どの事業課題を解くのか」と「どの数字で効果を見るのか」が決まっていないことです。</p>
           </ScrollFadeIn>
           <ScrollFadeIn className="facts">
             <div className="fact"><b><CountUp value={27.8} /><span className="u">%</span></b><p>生成AIを活用している北海道の企業の割合。全国は34.5%。</p></div>
@@ -394,22 +394,35 @@ export function AxLp() {
           <h2><span className="ph">小さく証明してから、</span><span className="ph">広げます。</span></h2>
           <p className="sec-lead">最初から全社には広げません。1つの業務で出した数字とやり方を、次の範囲へ持っていきます。前の段階の条件がそろったときだけ、次へ進みます。</p>
           <div className="stairs">
-            <Rise className="stair" delay={0.00}><div className="when">30<small>日</small></div><h3>1つの業務で証明する</h3><p>社内に説明できる数字を1つ出します。</p></Rise>
-            <Rise className="stair" delay={0.12}><div className="when">90<small>日</small></div><h3>1つの部門のやり方にする</h3><p>1人の成果を、ルールと責任の線で部門に定着させます。</p></Rise>
-            <Rise className="stair" delay={0.24}><div className="when">6<small>か月</small></div><h3>業務の流れと経営に入れる</h3><p>流れを1本組み直し、AIを来期の計画と予算に入れます。</p></Rise>
-            <Rise className="stair" delay={0.36}><div className="when">1<small>年</small></div><h3>自社だけで回す</h3><p>私たちがいなくても、点検と改善が回ります。ここが卒業です。</p></Rise>
+            <Rise className="stair" delay={0.00}><div className="when">1<small>か月目</small></div><h3>現在地を確かめる</h3><p>着手診断。現在地と課題を確かめ、30日の実証計画をつくります。</p></Rise>
+            <Rise className="stair" delay={0.12}><div className="when">2<small>か月目</small></div><h3>1つの業務で証明する</h3><p>30日の実証。社内に説明できる数字を1つ出します。</p></Rise>
+            <Rise className="stair" delay={0.24}><div className="when">3〜7<small>か月目</small></div><h3>1つの部門のやり方にする</h3><p>1人の成果を、ルールと責任の線で部門に定着させます。</p></Rise>
+            <Rise className="stair" delay={0.36}><div className="when">8<small>か月目〜</small></div><h3>流れを組み直し、自社だけで回す</h3><p>業務の流れを組み直し、AIを来期の計画と予算に入れます。目安は半年から1年。私たちがいなくても回れば、卒業です。</p></Rise>
           </div>
           <ScrollFadeIn className="first">
             <div>
               <span className="tag">最初の一歩</span>
               <h3>お悩み相談（1時間）</h3>
-              <p>AI活用のロードマップを引くための、最初の1時間です。いまの業務とお困りごとをうかがい、どこから、どの順で手をつけるかを一緒に整理します。AIをまだ入れていない段階でも大丈夫です。</p>
+              <p>お話をうかがい、何に困っていて、どこで止まっていそうかの仮説をつくる1時間です。AIをまだ入れていない段階でも大丈夫です。</p>
             </div>
             <ol>
               <li>いまの業務と、AIまわりで困っていることをうかがう</li>
-              <li>AIで変えられそうな業務を、一緒に洗い出す</li>
+              <li>どこで止まっていそうか、仮説を一緒に立てる</li>
               <li>何から、どの順で進めるか。ロードマップのたたき台を描く</li>
-              <li>進める場合は、着手診断（1.5日）へ。御社にうかがい、30日の実証を始められる状態かを8つの項目で確かめ、その場で1つの業務を試作します</li>
+              <li className="out"><span>残るもの</span>止まっている場所の仮説と、ロードマップのたたき台</li>
+            </ol>
+          </ScrollFadeIn>
+          <ScrollFadeIn className="first next">
+            <div>
+              <span className="tag">次の一歩</span>
+              <h3>着手診断（1か月）</h3>
+              <p>相談で立てた仮説を、現場で確かめる1か月です。週に1回の訪問か打ち合わせで、御社の現在地を一緒に確かめ、進まない理由を分析します。効果の証明は、次の30日で行います。</p>
+            </div>
+            <ol>
+              <li>現在地を確かめる。経営が動かしたい数字と、現場のいまの仕事</li>
+              <li>業務を1つ選んで手間を測り、どこに課題があるかを分析する</li>
+              <li>解く事業課題と、30日後の目標の数字を決める。効果もここで見込む</li>
+              <li className="out"><span>残るもの</span>現在地と課題の整理、効果の見込みを入れた30日の実証計画</li>
             </ol>
           </ScrollFadeIn>
           <p className="grad"><b>卒業の条件の例：</b>週次と月次の点検が、私たちの同席なしで3か月続いた。推進役が後任を1人育て、後任が業務を1つAI化した。</p>
