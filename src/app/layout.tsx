@@ -1,27 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
+// 書体はサイトの中に持つ（ビルド時に外部から取得しない）。
+// 使う太さだけを読み込み、文字の範囲ごとに分割されたファイルを必要な分だけ配信する。
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/noto-sans-jp/wght.css";
+import "@fontsource/noto-serif-jp/400.css";
+import "@fontsource/noto-serif-jp/500.css";
+import "@fontsource/noto-serif-jp/600.css";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const notoSansJP = Noto_Sans_JP({
-  subsets: ["latin"],
-  variable: "--font-noto",
-});
-
-const notoSerifJP = Noto_Serif_JP({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  variable: "--font-noto-serif",
-});
 
 export const metadata: Metadata = {
   title: "株式会社サムライウタリ | SAMURAI UTARI Inc.",
   description:
-    "夢なき者に理想を。地方に、革命を。経営企画支援・人材教育事業を展開する株式会社サムライウタリのコーポレートサイト。",
+    "夢なき者に理想を。地方に、革命を。AX支援・人材教育事業を展開する株式会社サムライウタリのコーポレートサイト。",
   openGraph: {
     title: "株式会社サムライウタリ | SAMURAI UTARI Inc.",
     description: "夢なき者に、理想を。地方に、革命を。",
@@ -44,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja" className={`${inter.variable} ${notoSansJP.variable} ${notoSerifJP.variable}`}>
+    <html lang="ja">
       <body className="font-sans antialiased">{children}</body>
     </html>
   );
