@@ -306,7 +306,7 @@ export function AxLp() {
           </ScrollFadeIn>
           <ScrollFadeIn className="cause">
             <span className="tag">共通の原因</span>
-            <p>道具の問題ではありません。始める前に「どの事業課題を解くのか」と「どの数字で効果を見るのか」が決まっていないことです。</p>
+            <p>AIツールの問題ではありません。始める前に「どの事業課題を解くのか」と「どの数字で効果を見るのか」が決まっていないことです。</p>
           </ScrollFadeIn>
           <ScrollFadeIn className="facts">
             <div className="fact"><b><CountUp value={27.8} /><span className="u">%</span></b><p>生成AIを活用している北海道の企業の割合。全国は34.5%。</p></div>
@@ -383,7 +383,7 @@ export function AxLp() {
           <ScrollFadeIn className="wont">
             <span className="tag">やらないこと</span>
             <span className="x">ツールの販売</span><span className="x">単発の研修</span>
-            <p>売りたい道具がないので、御社の業務から考えられます。人、時間、決める方がそろわない場合は、支援をおすすめせず、何がそろえば始められるかをお伝えします。</p>
+            <p>売りたいAIツールがないので、御社の業務から考えられます。人、時間、決める方がそろわない場合は、支援をおすすめせず、何がそろえば始められるかをお伝えします。</p>
           </ScrollFadeIn>
         </div>
       </section>
