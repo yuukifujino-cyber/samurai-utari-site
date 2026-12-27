@@ -269,7 +269,7 @@ export function AxLp() {
             <span className="stroke" aria-hidden="true"></span>
             <div className="rise-3">
             <p className="hero-sub">地方の会社のAIの定着を、御社と一緒にやりきります。</p>
-            <p className="lead"><span className="ph">AIを全社で進める専任の部署を、</span><span className="ph">いまいる人だけでつくるのは</span><span className="ph">簡単ではありません。</span><br /><span className="ph">サムライウタリは現場に入り、</span><span className="ph">御社の中に<b>AI推進室</b>を</span><span className="ph">一緒につくります。</span><span className="ph">業務の流れ、人の役割、</span><span className="ph">評価、経営の計画までを、</span><span className="ph">御社の方と組み直します。</span><span className="ph">私たちはこれを、</span><span className="ph">AX（AIによる組織変革）と</span><span className="ph">呼んでいます。</span><span className="ph">北海道の中堅企業のための</span><span className="ph">支援です。</span></p>
+            <p className="lead"><span className="ph">AIを全社で進める専任の部署を、</span><span className="ph">いまいる人だけでつくるのは</span><span className="ph">簡単ではありません。</span><br /><span className="ph">サムライウタリは現場に入り、</span><span className="ph">御社の中に<b>AI推進室</b>を</span><span className="ph">一緒につくります。</span><span className="ph">業務の流れ、人の役割、</span><span className="ph">評価、経営の計画までを、</span><span className="ph">御社の方と組み直します。</span><span className="ph">私たちはこれを、</span><span className="ph">AX（AIによる組織変革）と</span><span className="ph">呼んでいます。</span><span className="ph">北海道から、</span><span className="ph">地方の会社のための</span><span className="ph">支援です。</span></p>
             <div className="cta">
               <a className="btn" href="#contact">まずは1時間、相談する</a>
               <a className="btn ghost" href="#process">進め方を見る</a>
@@ -289,8 +289,8 @@ export function AxLp() {
       <div className="for">
         <ScrollFadeIn className="wrap">
           <span className="mono">For</span>
-          <h2><span className="ph">地方の中堅企業のための、</span><span className="ph">AX支援です。</span></h2>
-          <p>AIの定着を支える専門の会社は、東京の大企業を中心に増えてきました。私たちが向き合うのは、社員100名前後から数百名の、地方の会社です。専任の部署がなくても、いまいる人で進められる形に組み立てます。</p>
+          <h2><span className="ph">地方の会社のための、</span><span className="ph">AX支援です。</span></h2>
+          <p>AIの定着を支える専門の会社は、東京の大企業を中心に増えてきました。私たちが向き合うのは、地方の会社です。専任の部署がなくても、いまいる人で進められる形に組み立てます。</p>
         </ScrollFadeIn>
       </div>
 
@@ -412,7 +412,7 @@ export function AxLp() {
             <dl className="ways-rhythm">
               <div><dt>毎週</dt><dd>現場で試して、一緒に直す</dd></div>
               <div><dt>毎月</dt><dd>経営者の方と数字を見て、計画を直す</dd></div>
-              <div><dt>支え</dt><dd>部門の勉強会と、うまくいった型の共有</dd></div>
+              <div><dt>支え</dt><dd><span className="ph">チャットでの相談と短い打ち合わせ。</span><span className="ph">部門の勉強会と、</span><span className="ph">うまくいった型の共有</span></dd></div>
             </dl>
             <p className="ways-note"><span className="ph">どちらの形でも、</span><span className="ph">つくって出来を確かめるのは、</span><span className="ph">御社の方です。</span></p>
           </ScrollFadeIn>
