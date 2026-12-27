@@ -49,7 +49,7 @@ export function Hero() {
             <dt className="text-[12px] tracking-[0.15em] text-[#8b2500] mb-1 md:mb-0">企業の方へ</dt>
             <dd className="m-0 text-[14px] md:text-[17px] tracking-[0.05em] leading-[1.7] text-[#0a2044]">
               <Link href="/consulting" className="underline underline-offset-4 decoration-[#0a2044]/30 hover:decoration-[#0a2044]">
-                AXの推進室を、社外に。
+                AI推進室を、社内に一緒に。
                 <br className="sm:hidden" />
                 地方企業のAX支援
               </Link>
