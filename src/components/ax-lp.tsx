@@ -61,6 +61,14 @@ function FlowDemo() {
   );
 }
 
+// 「私たちの実践」で見せる、自社の業務の流れ。ai が無い工程は、人だけが行う
+const caseSteps: { verb: string; ai?: string; human: string; out: string }[] = [
+  { verb: "読む", ai: "道内の企業149社の公開資料を読む", human: "調べる範囲と、知りたい問いを決める", out: "149社の一覧" },
+  { verb: "分ける", ai: "経営課題を17項目に分類し、会社ごとに仮説と優先度をつける", human: "分類と仮説を確かめ、使うものを選ぶ", out: "課題の分類と、会社ごとの仮説" },
+  { verb: "書く", ai: "1社ずつ、公開情報にもとづいて文面を下書きする", human: "何をお約束するかを決め、言葉を直す", out: "1社ずつ違う下書き" },
+  { verb: "送る", human: "1通ずつ確かめてから、自分で送る", out: "人が確かめた1通" },
+];
+
 // 画面に入ったら、少し遅れて下から現れる（階段などを順に見せる用）
 function Rise({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
@@ -77,7 +85,7 @@ function Rise({ children, className, delay = 0 }: { children: ReactNode; classNa
 }
 
 // 画面に入ったら、0から数字を数え上げる。動きを減らす設定の人には、最初から数字を出す
-function CountUp({ value }: { value: number }) {
+function CountUp({ value, digits = 1 }: { value: number; digits?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
 
@@ -89,13 +97,13 @@ function CountUp({ value }: { value: number }) {
       duration: 1.4,
       ease: "easeOut",
       onUpdate: (v) => {
-        node.textContent = v.toFixed(1);
+        node.textContent = v.toFixed(digits);
       },
     });
     return () => controls.stop();
-  }, [inView, value]);
+  }, [inView, value, digits]);
 
-  return <span ref={ref}>{value.toFixed(1)}</span>;
+  return <span ref={ref}>{value.toFixed(digits)}</span>;
 }
 
 // 3つの輪。画面に入ったら、線を一本ずつ引いて見せる
@@ -372,18 +380,52 @@ export function AxLp() {
           <p className="sec-label"><b>05</b>私たちの実践<i>/ Practice</i></p>
           <h2><span className="ph">まず、自分たちの会社で</span><span className="ph">やっています。</span></h2>
           <p className="sec-lead">サムライウタリは、AIがあることを前提に仕事を組んでいる会社です。御社にお渡しする進め方は、自社の業務でも試しながら磨いています。</p>
+          <ScrollFadeIn className="case">
+            <div className="case-head">
+              <span className="tag">自社の例</span>
+              <h3>道内企業の調査から、提案の下書きまで</h3>
+            </div>
+            <motion.span
+              className="case-line"
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 1.6, ease: "easeInOut", delay: 0.3 }}
+            />
+            <ol className="case-steps">
+              {caseSteps.map((step, i) => (
+                <li key={step.verb} className={step.ai ? undefined : "human-only"}>
+                  <span className="no">{String(i + 1).padStart(2, "0")}</span>
+                  <h4>{step.verb}</h4>
+                  <dl>
+                    <dt className="c-ai">AI</dt>
+                    <dd>{step.ai ?? "ここは、AIに任せません"}</dd>
+                    <dt className="c-hito">人</dt>
+                    <dd>{step.human}</dd>
+                  </dl>
+                  <p className="out"><span>出てきたもの</span>{step.out}</p>
+                </li>
+              ))}
+            </ol>
+          </ScrollFadeIn>
+          <ScrollFadeIn className="case-nums">
+            <div className="fact"><b><CountUp value={149} digits={0} /><span className="u">社</span></b><p>AIが公開資料を読んだ、道内の企業の数。</p></div>
+            <div className="fact"><b><CountUp value={17} digits={0} /><span className="u">項目</span></b><p>読んだ内容から整理した、経営課題の分類。</p></div>
+            <div className="fact"><b><CountUp value={47} digits={0} /><span className="u">件</span></b><p>ある1日に、音声の記録から台帳に残した判断と気づき。</p></div>
+          </ScrollFadeIn>
           <ScrollFadeIn className="native">
-            <div className="log" aria-label="サムライウタリの社内でAIが担っている仕事の例">
-              <div className="log-title"><span>サムライウタリ　日々の業務</span><span>人とAI</span></div>
-              <div className="row"><span className="tag">調査</span><span>お会いする企業の公開情報を読み、課題の仮説を出典つきでまとめる</span></div>
-              <div className="row"><span className="tag">資料</span><span>論点の整理から、提案資料の下書きまで</span></div>
-              <div className="row"><span className="tag">記録</span><span>音声メモを、毎朝記録へ</span></div>
-              <div className="row"><span className="tag">進行</span><span>平日の朝、今日やる3つを通知する</span></div>
-              <div className="row"><span className="tag hito">人</span><span>お客様に出すもの、送るものは、必ず人が確かめてから</span></div>
+            <div className="log" aria-label="サムライウタリの社内で、ほかに回している仕組み">
+              <div className="log-title"><span>ほかに回している仕組み</span><span>人とAI</span></div>
+              <div className="row"><span className="tag">記録</span><span>音声の記録を、毎朝自動で台帳に取り込む。判断は1件1行で残す</span></div>
+              <div className="row"><span className="tag">進行</span><span>目標とタスクがつながる、自社用の管理ページ。平日の朝に、今日やる3つを通知する</span></div>
+              <div className="row"><span className="tag">点検</span><span>止まっている仕事がないか、AIが毎朝見回る</span></div>
+              <div className="row"><span className="tag hito">人</span><span>タスクは、人が中身と期限に合意したものだけ。お客様に送るものは、必ず人が確かめてから</span></div>
             </div>
             <div className="pts">
               <div><h3>AIと働くことが、当たり前の世代です</h3><p>代表は1997年生まれ。これまで約500名の大学生と若手社会人の育成に関わってきました。必要な場面では、基準を満たした若手がプロジェクトに加わります。</p></div>
               <div><h3>うまくいかなかったことも、お渡しします</h3><p>どの業務は任せられ、どこで人の確認が要ったか。自社で試した記録を、そのまま支援の材料にしています。</p></div>
+              <p className="early">どれも、始めたばかりの仕組みです。時間がどれだけ減ったかは、測ってからここに載せます。</p>
             </div>
           </ScrollFadeIn>
         </div>
