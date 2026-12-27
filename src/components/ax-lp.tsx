@@ -64,7 +64,7 @@ function FlowDemo() {
 // 「私たちの実践」で見せる、自社の仕事の流れ（代表の毎日の仕事）
 const caseSteps: { verb: string; ai?: string; human: string; out: string }[] = [
   { verb: "話す", ai: "話した言葉を、その場で文字にする", human: "考えたことや気づきを、声で残す", out: "音声の記録" },
-  { verb: "残す", ai: "毎朝、記録を自動で台帳に取り込み、判断や気づきを1件1行に整える", human: "読み返して、ちがうところを直す", out: "ある1日で、47件の記録" },
+  { verb: "残す", ai: "毎朝、記録を自動でデータレイクに取り込み、判断や気づきを1件1行に整える", human: "読み返して、ちがうところを直す", out: "ある1日で、47件の記録" },
   { verb: "決める", ai: "目標につながるタスクの案を出す", human: "中身と期限に納得したものだけを、一覧に入れる", out: "目標につながるタスクの一覧" },
   { verb: "動く", ai: "平日の朝に今日やる3つを知らせ、止まっている仕事がないかを毎朝見回る", human: "今日の3つに集中する", out: "今日やる3つ" },
 ];
@@ -211,18 +211,18 @@ function FigWork() {
   );
 }
 
-// 自社の土台の図。真ん中の台帳のまわりを、ためる、磨く、使う、また、たまるが回る
+// 自社の土台の図。真ん中のデータレイクのまわりを、ためる、磨く、使う、また、たまるが回る
 const flyNodes = [
   { n: "01", t: "ためる", d: "声のメモ、会議、日々の判断", x: 360, y: 70 },
   { n: "02", t: "磨く", d: "週に1度、まとめ直す仕組み", x: 550, y: 260 },
   { n: "03", t: "使う", d: "AIが同じ基準で、調査や資料を進める", x: 360, y: 450 },
-  { n: "04", t: "また、たまる", d: "使った結果と人の直しが、台帳に戻る", x: 170, y: 260 },
+  { n: "04", t: "また、たまる", d: "使った結果と人の直しが、データレイクに戻る", x: 170, y: 260 },
 ];
 
 function Flywheel() {
   const orbit = "M360 70 A190 190 0 1 1 359.9 70";
   return (
-    <svg className="fly-svg" viewBox="90 0 540 520" role="img" aria-label="ひとつの台帳を真ん中に、ためる、磨く、使う、また、たまるが回り続ける図">
+    <svg className="fly-svg" viewBox="90 0 540 520" role="img" aria-label="ひとつのデータレイクを真ん中に、ためる、磨く、使う、また、たまるが回り続ける図">
       <circle className="halo" cx="360" cy="260" r="128" />
       <circle className="halo" cx="360" cy="260" r="96" />
       <motion.path
@@ -235,14 +235,14 @@ function Flywheel() {
       />
       <path className="chev" d="M494.7 118.2 L498.6 129.9 L486.9 126.0 M501.8 394.7 L490.1 398.6 L494.0 386.9 M225.3 401.8 L221.4 390.1 L233.1 394.0 M218.2 125.3 L229.9 121.4 L226.0 133.1" />
       <path className="spoke" d="M360 78 V196 M542 260 H446 M360 442 V318 M178 260 H274" />
-      {/* 台帳（データの基盤）を、重ねた層で描く */}
+      {/* データレイク（データの基盤）を、重ねた層で描く */}
       <g className="core">
         <path d="M282 232 V288 A78 20 0 0 0 438 288 V232" />
         <path d="M282 251 A78 20 0 0 0 438 251 M282 270 A78 20 0 0 0 438 270" />
         <ellipse className="top" cx="360" cy="232" rx="78" ry="20" />
       </g>
-      <text className="core-t" x="360" y="237" textAnchor="middle">台帳</text>
-      <text className="core-s" x="360" y="338" textAnchor="middle">一次情報をためる、ひとつの場所</text>
+      <text className="core-t" x="360" y="237" textAnchor="middle">データレイク</text>
+      <text className="core-s" x="360" y="338" textAnchor="middle">会社の記録と判断を、まとめてためる場所</text>
       {flyNodes.map((node) => (
         <circle key={node.n} className="node" cx={node.x} cy={node.y} r="6" />
       ))}
@@ -440,14 +440,14 @@ export function AxLp() {
             </div>
             <div className="fly-text">
               <span className="tag">サムライウタリの土台</span>
-              <h3>道具は、誰でも買えます。<br />たまった判断と文脈は、買えません。</h3>
-              <p>代表の声のメモ、会議、日々の判断を、ひとつの台帳にためています。AIはその台帳を読んでから動くので、調査も資料も、同じ基準で進みます。使った結果と人が直したところは、また台帳に戻ります。価値観、優先順位、最後の決定は、人が担います。</p>
+              <h3><span className="ph">AIツールは、</span><span className="ph">どの会社でも買えます。</span><br /><span className="ph">差がつくのは、</span><span className="ph">自社にたまった</span><span className="ph">判断と文脈です。</span></h3>
+              <p>代表の声のメモ、会議、日々の判断を、ひとつのデータレイクにためています。AIはそのデータレイクを読んでから動くので、調査も資料も、同じ基準で進みます。使った結果と人が直したところは、またデータレイクに戻ります。価値観、優先順位、最後の決定は、人が担います。</p>
               <ul>
                 <li>AIが新しくなっても、たまった一次情報はそのまま渡せる</li>
                 <li>人が増えても、同じ判断の基準を共有できる</li>
                 <li>回すほど、任せられる範囲を広げていける</li>
               </ul>
-              <p className="fly-note">台帳の中身はお見せできませんが、この仕組みのつくり方は、そのまま御社にお渡しします。</p>
+              <p className="fly-note">データレイクの中身はお見せできませんが、この仕組みのつくり方は、そのまま御社にお渡しします。</p>
             </div>
           </ScrollFadeIn>
           <ScrollFadeIn className="case">
@@ -480,7 +480,7 @@ export function AxLp() {
             </ol>
           </ScrollFadeIn>
           <ScrollFadeIn className="case-nums">
-            <div className="fact"><b><CountUp value={47} digits={0} /><span className="u">件</span></b><p>ある1日に、音声の記録から台帳に残した判断と気づき。</p></div>
+            <div className="fact"><b><CountUp value={47} digits={0} /><span className="u">件</span></b><p>ある1日に、音声の記録からデータレイクに残した判断と気づき。</p></div>
             <div className="fact"><b><CountUp value={3} digits={0} /><span className="u">つ</span></b><p>平日の朝に届く、今日やること。多くは並べません。</p></div>
             <div className="fact"><b>毎朝</b><p>記録の取り込みと、止まっている仕事の見回りが、自動で動きます。</p></div>
           </ScrollFadeIn>

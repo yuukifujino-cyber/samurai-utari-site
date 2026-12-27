@@ -228,7 +228,7 @@
 .axlp .fly-svg .core path{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.75);stroke-width:1}
 .axlp .fly-svg .core .top{fill:rgba(232,223,201,.16);stroke:var(--kraft);stroke-width:1}
 .axlp .fly-svg text{font-family:var(--f-serif);fill:#fff}
-.axlp .fly-svg .core-t{font-size:16px;letter-spacing:.3em;fill:var(--kraft)}
+.axlp .fly-svg .core-t{font-size:15px;letter-spacing:.14em;fill:var(--kraft)}
 .axlp .fly-svg .core-s{font-size:13.5px;letter-spacing:.08em;fill:rgba(255,255,255,.7)}
 .axlp .fly-svg .node{fill:var(--kraft)}
 .axlp .fly-svg .nt{font-size:24px;letter-spacing:.12em}
@@ -236,7 +236,7 @@
 .axlp .fly-svg .nd{font-size:14.5px;letter-spacing:.04em;fill:rgba(255,255,255,.72)}
 .axlp .fly-svg .runner{fill:#fff}
 .axlp .fly-text .tag{font-size:13px;letter-spacing:.2em;color:var(--kraft)}
-.axlp .fly-text h3{color:#fff;font-weight:400;font-size:clamp(21px,2.4vw,28px);line-height:1.7;margin-top:10px;letter-spacing:.08em}
+.axlp .fly-text h3{color:#fff;font-weight:400;text-wrap:wrap;font-size:clamp(20px,2.1vw,25px);line-height:1.7;margin-top:10px;letter-spacing:.08em}
 .axlp .fly-text p{font-size:14.5px;line-height:2.05;margin-top:18px}
 .axlp .fly-text ul{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.18)}
 .axlp .fly-text li{font-size:14px;line-height:1.75;padding:12px 0 12px 18px;border-bottom:1px solid rgba(255,255,255,.18);color:#fff;position:relative}
