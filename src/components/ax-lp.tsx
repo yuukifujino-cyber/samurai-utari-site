@@ -375,7 +375,7 @@ export function AxLp() {
           <ScrollFadeIn className="diff">
             <div className="diff-row head"><span className="k"></span><span className="a">よくあるAI支援</span><span className="b">サムライウタリのAX支援</span></div>
             <div className="diff-row"><span className="k">変える対象</span><span className="a">個人のスキル、1つの作業</span><span className="b">部門の業務の流れと、経営の計画</span></div>
-            <div className="diff-row"><span className="k">手を動かす人</span><span className="a">支援会社が、すべて代わりにつくる</span><span className="b"><span className="ph">つくるのは、御社の方ご本人。</span><span className="ph">やり方が社内に残ります。</span><span className="ph">推進の仕事は、</span><span className="ph">私たちが引き受ける形も選べます</span></span></div>
+            <div className="diff-row"><span className="k">手を動かす人</span><span className="a">支援会社が、すべて代わりにつくる</span><span className="b"><span className="ph">つくるのは、御社の方ご本人。</span><span className="ph">やり方が社内に残ります。</span></span></div>
             <div className="diff-row"><span className="k">成果の測り方</span><span className="a">研修の回数、AIの利用率</span><span className="b">始める前に御社と決めた、業務の数字</span></div>
             <div className="diff-row"><span className="k">進む、やめる</span><span className="a">契約期間の終わりまで続く</span><span className="b">段階ごとに、続ける、対象を替える、やめるを御社が決める</span></div>
             <div className="diff-row"><span className="k">終わり方</span><span className="a">支援が続くことが前提</span><span className="b">卒業の条件を、最初にお見せします</span></div>
@@ -403,18 +403,18 @@ export function AxLp() {
           <ScrollFadeIn className="ways">
             <div className="ways-head">
               <span className="tag">半年の進め方</span>
-              <h3><span className="ph">支援の形は、</span><span className="ph">2つから選べます。</span></h3>
+              <h3><span className="ph">御社の推進メンバーを、</span><span className="ph">隣で育てます。</span></h3>
             </div>
             <div className="ways-cards">
-              <div className="way"><h4>育てる</h4><p><span className="ph">御社の推進メンバーを育てます。</span><span className="ph">自分の業務で試し、</span><span className="ph">自分でつくれるようになるまで、</span><span className="ph">隣でご一緒します。</span></p></div>
-              <div className="way"><h4>一緒に進める</h4><p><span className="ph">私たちの担当がつき、</span><span className="ph">推進の仕事も引き受けます。</span><span className="ph">御社とひとつのチームになって</span><span className="ph">進めます。</span></p></div>
+              <div className="way"><h4>まず、育てる</h4><p><span className="ph">御社の推進メンバーを育てます。</span><span className="ph">自分の業務で試し、</span><span className="ph">自分でつくれるようになるまで、</span><span className="ph">隣でご一緒します。</span></p></div>
+              <div className="way"><h4>必要な時は、開発も</h4><p><span className="ph">担当者にはつくれない仕組みが</span><span className="ph">要る時は、</span><span className="ph">私たちが開発します。</span><span className="ph">必要になった時に、</span><span className="ph">足せます。</span></p></div>
             </div>
             <dl className="ways-rhythm">
               <div><dt>毎週</dt><dd>現場で試して、一緒に直す</dd></div>
               <div><dt>毎月</dt><dd>経営者の方と数字を見て、計画を直す</dd></div>
               <div><dt>支え</dt><dd><span className="ph">チャットでの相談と短い打ち合わせ。</span><span className="ph">部門の勉強会と、</span><span className="ph">うまくいった型の共有</span></dd></div>
             </dl>
-            <p className="ways-note"><span className="ph">どちらの形でも、</span><span className="ph">つくって出来を確かめるのは、</span><span className="ph">御社の方です。</span></p>
+            <p className="ways-note"><span className="ph">基本は、</span><span className="ph">つくって出来を確かめるのも、</span><span className="ph">御社の方です。</span></p>
           </ScrollFadeIn>
           <ScrollFadeIn className="first">
             <div>
