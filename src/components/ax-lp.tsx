@@ -397,8 +397,8 @@ export function AxLp() {
           <p className="stairs-pre"><b>準備</b><span className="ph">1か月目は着手診断。</span><span className="ph">現在地と課題を確かめてから、</span><span className="ph">3つの段を上がります。</span></p>
           <div className="stairs three">
             <Rise className="stair" delay={0.00}><div className="when">2<small>か月目</small></div><h3>1人で試す</h3><p><span className="ph">30日の実証。</span><span className="ph">1つの業務で、</span><span className="ph">社内に説明できる数字を</span><span className="ph">1つ出します。</span></p></Rise>
-            <Rise className="stair" delay={0.12}><div className="when">3〜7<small>か月目</small></div><h3>部門の基準にする</h3><p><span className="ph">1人の成果を、</span><span className="ph">ルールと責任の線で</span><span className="ph">部門のやり方にします。</span></p></Rise>
-            <Rise className="stair" delay={0.24}><div className="when">8<small>か月目〜</small></div><h3>経営戦略の基準にする</h3><p><span className="ph">業務の流れを組み直し、</span><span className="ph">AIを来期の計画と</span><span className="ph">予算に入れます。</span><span className="ph">目安は半年から1年。</span><span className="ph">私たちがいなくても回れば、</span><span className="ph">卒業です。</span></p></Rise>
+            <Rise className="stair" delay={0.12}><div className="when">3〜6<small>か月目</small></div><h3>部門の基準にする</h3><p><span className="ph">1人の成果を、</span><span className="ph">ルールと責任の線で</span><span className="ph">部門のやり方にします。</span></p></Rise>
+            <Rise className="stair" delay={0.24}><div className="when">7<small>か月目〜</small></div><h3>経営戦略の基準にする</h3><p><span className="ph">業務の流れを組み直し、</span><span className="ph">AIを来期の計画と</span><span className="ph">予算に入れます。</span><span className="ph">私たちがいなくても回れば、</span><span className="ph">卒業です。</span></p></Rise>
           </div>
           <ScrollFadeIn className="ways">
             <div className="ways-head">
