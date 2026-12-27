@@ -15,7 +15,7 @@ export default function ConsultingPage() {
     <main>
       <Nav />
       <AxLp />
-      <Contact lead="AIをまだ入れていない段階でも、入れたまま止まっている段階でも、お話をうかがいます。最初のご相談は30分、無料です。" />
+      <Contact lead="AIをまだ入れていない段階でも、入れたまま止まっている段階でも、お話をうかがいます。最初のご相談は1時間、無料です。" />
       <Footer />
     </main>
   );
