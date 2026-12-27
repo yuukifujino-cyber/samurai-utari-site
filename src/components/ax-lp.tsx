@@ -305,7 +305,7 @@ export function AxLp() {
           </ScrollFadeIn>
           <ScrollFadeIn className="cause">
             <span className="tag">共通の原因</span>
-            <p>道具の問題ではありません。始める前に「誰が本番を決めるか」と「何をもって合格とするか」が決まっていないことです。</p>
+            <p>道具の問題ではありません。始める前に「誰が本番を決めるか」と「どの数字がどう変われば成功か」が決まっていないことです。</p>
           </ScrollFadeIn>
           <ScrollFadeIn className="facts">
             <div className="fact"><b><CountUp value={27.8} /><span className="u">%</span></b><p>生成AIを活用している北海道の企業の割合。全国は34.5%。</p></div>
@@ -421,7 +421,7 @@ export function AxLp() {
             <ol>
               <li>現在地を確かめる。経営が動かしたい数字と、現場のいまの仕事</li>
               <li>業務を1つ選んで手間を測り、どこに課題があるかを分析する</li>
-              <li>効果を見込み、30日後に何をもって合格とするかを決める</li>
+              <li>効果を見込み、30日後にどの数字がどう変われば成功かを決める</li>
               <li className="out"><span>残るもの</span>現在地と課題の整理、効果の見込みを入れた30日の実証計画</li>
             </ol>
           </ScrollFadeIn>
