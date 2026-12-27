@@ -392,12 +392,12 @@ export function AxLp() {
         <div className="wrap">
           <p className="sec-label"><b>04</b>進め方<i>/ Process</i></p>
           <h2><span className="ph">小さく証明してから、</span><span className="ph">広げます。</span></h2>
-          <p className="sec-lead">最初から全社には広げません。1つの業務で出した数字とやり方を、次の範囲へ持っていきます。前の段階の条件がそろったときだけ、次へ進みます。</p>
-          <div className="stairs">
-            <Rise className="stair" delay={0.00}><div className="when">1<small>か月目</small></div><h3>現在地を確かめる</h3><p>着手診断。現在地と課題を確かめ、30日の実証計画をつくります。</p></Rise>
-            <Rise className="stair" delay={0.12}><div className="when">2<small>か月目</small></div><h3>1つの業務で証明する</h3><p>30日の実証。社内に説明できる数字を1つ出します。</p></Rise>
-            <Rise className="stair" delay={0.24}><div className="when">3〜7<small>か月目</small></div><h3>1つの部門のやり方にする</h3><p>1人の成果を、ルールと責任の線で部門に定着させます。</p></Rise>
-            <Rise className="stair" delay={0.36}><div className="when">8<small>か月目〜</small></div><h3>流れを組み直し、自社だけで回す</h3><p>業務の流れを組み直し、AIを来期の計画と予算に入れます。目安は半年から1年。私たちがいなくても回れば、卒業です。</p></Rise>
+          <p className="sec-lead">最初から全社には広げません。1人で出した数字とやり方を、部門へ、経営へと持っていきます。前の段階の条件がそろったときだけ、次へ進みます。</p>
+          <p className="stairs-pre"><b>準備</b><span className="ph">1か月目は着手診断。</span><span className="ph">現在地と課題を確かめてから、</span><span className="ph">3つの段を上がります。</span></p>
+          <div className="stairs three">
+            <Rise className="stair" delay={0.00}><div className="when">2<small>か月目</small></div><h3>1人で試す</h3><p><span className="ph">30日の実証。</span><span className="ph">1つの業務で、</span><span className="ph">社内に説明できる数字を</span><span className="ph">1つ出します。</span></p></Rise>
+            <Rise className="stair" delay={0.12}><div className="when">3〜7<small>か月目</small></div><h3>部門の基準にする</h3><p><span className="ph">1人の成果を、</span><span className="ph">ルールと責任の線で</span><span className="ph">部門のやり方にします。</span></p></Rise>
+            <Rise className="stair" delay={0.24}><div className="when">8<small>か月目〜</small></div><h3>経営戦略の基準にする</h3><p><span className="ph">業務の流れを組み直し、</span><span className="ph">AIを来期の計画と</span><span className="ph">予算に入れます。</span><span className="ph">目安は半年から1年。</span><span className="ph">私たちがいなくても回れば、</span><span className="ph">卒業です。</span></p></Rise>
           </div>
           <ScrollFadeIn className="first">
             <div>
