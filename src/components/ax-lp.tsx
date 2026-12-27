@@ -62,13 +62,6 @@ function FlowDemo() {
 }
 
 // 「私たちの実践」で見せる、自社の仕事の流れ（代表の毎日の仕事）
-const caseSteps: { verb: string; ai?: string; human: string; out: string }[] = [
-  { verb: "話す", ai: "話した言葉を、その場で文字にする", human: "考えたことや気づきを、声で残す", out: "音声の記録" },
-  { verb: "残す", ai: "毎朝、記録を自動でデータレイクに取り込み、判断や気づきを1件1行に整える", human: "読み返して、ちがうところを直す", out: "ある1日で、47件の記録" },
-  { verb: "決める", ai: "目標につながるタスクの案を出す", human: "中身と期限に納得したものだけを、一覧に入れる", out: "目標につながるタスクの一覧" },
-  { verb: "動く", ai: "平日の朝に今日やる3つを知らせ、止まっている仕事がないかを毎朝見回る", human: "今日の3つに集中する", out: "今日やる3つ" },
-];
-
 // 画面に入ったら、少し遅れて下から現れる（階段などを順に見せる用）
 function Rise({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
@@ -449,40 +442,6 @@ export function AxLp() {
               </ul>
               <p className="fly-note">データレイクの中身はお見せできませんが、この仕組みのつくり方は、そのまま御社にお渡しします。</p>
             </div>
-          </ScrollFadeIn>
-          <ScrollFadeIn className="case">
-            <div className="case-head">
-              <span className="tag">この土台の上で、毎日回っている例</span>
-              <h3>声のメモから、今日やる3つまで</h3>
-            </div>
-            <motion.span
-              className="case-line"
-              aria-hidden="true"
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 1.6, ease: "easeInOut", delay: 0.3 }}
-            />
-            <ol className="case-steps">
-              {caseSteps.map((step, i) => (
-                <li key={step.verb} className={step.ai ? undefined : "human-only"}>
-                  <span className="no">{String(i + 1).padStart(2, "0")}</span>
-                  <h4>{step.verb}</h4>
-                  <dl>
-                    <dt className="c-ai">AI</dt>
-                    <dd>{step.ai ?? "ここは、AIに任せません"}</dd>
-                    <dt className="c-hito">人</dt>
-                    <dd>{step.human}</dd>
-                  </dl>
-                  <p className="out"><span>出てきたもの</span>{step.out}</p>
-                </li>
-              ))}
-            </ol>
-          </ScrollFadeIn>
-          <ScrollFadeIn className="case-nums">
-            <div className="fact"><b><CountUp value={47} digits={0} /><span className="u">件</span></b><p>ある1日に、音声の記録からデータレイクに残した判断と気づき。</p></div>
-            <div className="fact"><b><CountUp value={3} digits={0} /><span className="u">つ</span></b><p>平日の朝に届く、今日やること。多くは並べません。</p></div>
-            <div className="fact"><b>毎朝</b><p>記録の取り込みと、止まっている仕事の見回りが、自動で動きます。</p></div>
           </ScrollFadeIn>
           <ScrollFadeIn className="native">
             <div className="pts">
