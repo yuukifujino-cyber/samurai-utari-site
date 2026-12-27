@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/nav";
-import { ConsultingLp } from "@/components/consulting-lp";
+import { AxLp } from "@/components/ax-lp";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
-  title: "経営企画支援 | 株式会社サムライウタリ",
+  title: "AX支援 | 株式会社サムライウタリ",
   description:
-    "絵に描いた餅で終わらせず、戦略から実行まで一気通貫で支援します。通常業務ではない新しい試みのプロジェクトを、事業と組織の両面から引き受けます。",
+    "AXの推進室を、社外に持ちませんか。業務の流れ、人の役割、評価、経営の計画までを組み直すAX（AIによる組織変革）を、北海道の中堅企業の現場に入って支援します。",
 };
 
 export default function ConsultingPage() {
   return (
     <main>
       <Nav />
-      <ConsultingLp />
-      <Contact />
+      <AxLp />
+      <Contact lead="AIをまだ入れていない段階でも、入れたまま止まっている段階でも、お話をうかがいます。最初のご相談は30分、無料です。" />
       <Footer />
     </main>
   );

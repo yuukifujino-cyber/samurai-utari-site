@@ -3,7 +3,9 @@ import { ScrollFadeIn } from "./scroll-fade-in";
 
 const FORM_ID = "@samurai-utari-2Ti4N0pylJFYS0HR0qyi";
 
-export function Contact() {
+const DEFAULT_LEAD = "AXの推進、AIの定着、業務の見直し。テーマが固まっていない段階でも、お気軽にご相談ください。";
+
+export function Contact({ lead = DEFAULT_LEAD }: { lead?: string }) {
   return (
     <section
       id="contact"
@@ -31,9 +33,7 @@ export function Contact() {
           className="text-sm md:text-[15px] text-white/70 mb-14 leading-[2] [word-break:auto-phrase]"
           style={{ fontFamily: 'var(--font-noto-serif), "Noto Serif JP", serif' }}
         >
-          事業開発、マーケティング・営業、組織・人事、採用・育成、AIの活用。
-          <br className="md:hidden" />
-          テーマが固まっていない段階でも、お気軽にご相談ください。
+          {lead}
         </p>
       </ScrollFadeIn>
       <ScrollFadeIn>

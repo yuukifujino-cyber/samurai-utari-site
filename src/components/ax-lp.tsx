@@ -1,0 +1,286 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { DM_Mono, Shippori_Mincho_B1, Zen_Kaku_Gothic_New } from "next/font/google";
+import "./ax-lp.css";
+
+const shippori = Shippori_Mincho_B1({
+  weight: ["500", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-shippori",
+});
+
+const zenKaku = Zen_Kaku_Gothic_New({
+  weight: ["400", "500", "700"],
+  subsets: ["latin"],
+  variable: "--font-zenkaku",
+});
+
+const dmMono = DM_Mono({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-dmmono",
+});
+
+type Who = "human" | "ai" | "check";
+
+// 例として見せる業務の流れ。after は、組み直したあとに誰が担うか。
+const flowSteps: { title: string; after: Who; note?: string }[] = [
+  { title: "お客様から依頼を受ける", after: "human" },
+  { title: "過去の似た案件を探す", after: "ai" },
+  { title: "見積もりの下書きをつくる", after: "ai" },
+  { title: "金額と条件を確かめる", after: "check", note: "お金が動く工程は、人が確認" },
+  { title: "お客様に送る", after: "check", note: "社外に出る工程は、人が確認" },
+];
+
+const whoLabel: Record<Who, string> = { human: "人", ai: "AI", check: "人が確認" };
+
+function FlowDemo() {
+  const [after, setAfter] = useState(false);
+
+  // 読み込みのあと、一度だけ「AXのあと」へ切り替えて見せる。動きを減らす設定の人には、すぐ切り替える
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => setAfter(true), reduce ? 0 : 1400);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className={`flow${after ? " after" : ""}`} aria-label="例：見積もり業務での、人とAIの配置">
+      <div className="flow-head">
+        <span className="mono">例：見積もり業務の流れ</span>
+        <div className="seg" role="group" aria-label="表示の切り替え">
+          <button type="button" aria-pressed={!after} onClick={() => setAfter(false)}>
+            いま
+          </button>
+          <button type="button" aria-pressed={after} onClick={() => setAfter(true)}>
+            AXのあと
+          </button>
+        </div>
+      </div>
+      <ol className="steps">
+        {flowSteps.map((step, i) => (
+          <li key={step.title} data-after={step.after}>
+            <span className="n">{String(i + 1).padStart(2, "0")}</span>
+            <span className="t">
+              {step.title}
+              {step.note && <small>{step.note}</small>}
+            </span>
+            <span className="who">{after ? whoLabel[step.after] : "人"}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="flow-foot">
+        AXは、AIを足すことではありません。業務を工程に分け、AIに任せる工程と、人が決める工程を引き直すことです。
+      </p>
+    </div>
+  );
+}
+
+export function AxLp() {
+  return (
+    <div className={`axlp ${shippori.variable} ${zenKaku.variable} ${dmMono.variable}`}>
+      <div className="hero">
+        <div className="wrap">
+          <div>
+            <p className="eyebrow mono"><i></i>AX / AI Transformation ・ Sapporo</p>
+            <h1><span className="ph">AXの推進室を、</span><br /><span className="ph"><em>社外に</em>持ちませんか。</span></h1>
+            <p className="lead">AIを全社で進める専任の部署を、いまいる人だけでつくるのは簡単ではありません。<br />サムライウタリは、御社の<b>AX（AIによる組織変革）の推進室</b>として現場に入り、業務の流れ、人の役割、評価、経営の計画までを一緒に組み直します。北海道の中堅企業のための支援です。</p>
+            <div className="cta">
+              <a className="btn" href="#contact">まずは30分、話を聞く</a>
+              <a className="btn ghost" href="#process">進め方を見る</a>
+            </div>
+            <p className="hero-note">AIの開発、ツールの販売、単発の研修は行いません。</p>
+          </div>
+
+          <FlowDemo />
+            </div>
+      </div>
+
+
+
+      <div className="for">
+        <div className="wrap">
+          <span className="mono">For</span>
+          <h2><span className="ph">地方の中堅企業のための、</span><span className="ph">AX支援です。</span></h2>
+          <p>AIの定着を支える専門の会社は、東京の大企業を中心に増えてきました。私たちが向き合うのは、社員100名前後から数百名の、地方の会社です。専任の部署がなくても、いまいる人で進められる形に組み立てます。</p>
+        </div>
+      </div>
+
+
+      <section className="light" id="why">
+        <div className="wrap">
+          <p className="sec-label mono"><b>01</b>なぜ、現場で止まるのか</p>
+          <h2><span className="ph">AIが止まる会社には、</span><span className="ph">3つの止まり方があります。</span></h2>
+          <div className="stops">
+            <div><span className="mono">Stop 1</span><h3>号令は出たが、具体策がない</h3><p>「AIを使え」と伝えたものの、どの業務で、何を目指すのかが決まっていない。</p></div>
+            <div><span className="mono">Stop 2</span><h3>試したが、本番に進まない</h3><p>一部の社員が試して「便利そうだ」で終わり、業務のやり方は変わっていない。</p></div>
+            <div><span className="mono">Stop 3</span><h3>やりたい人に、時間と権限がない</h3><p>意欲のある社員が本業の合間に進めていて、人も予算もついていない。</p></div>
+          </div>
+          <div className="cause">
+            <span className="mono">共通の原因</span>
+            <p>道具の問題ではありません。始める前に「誰が本番を決めるか」と「何をもって合格とするか」が決まっていないことです。</p>
+          </div>
+          <div className="facts">
+            <div className="fact"><b>27.8<span>%</span></b><p>生成AIを活用している北海道の企業の割合。全国は34.5%。</p></div>
+            <div className="fact"><b>88.6<span>%</span></b><p>活用している道内の中小企業のうち、「効果が出ている」と答えた割合。</p></div>
+            <div className="fact"><b>38.5<span>%</span></b><p>道内の中小企業が課題に挙げた「専門人材・ノウハウの不足」。性能より、体制と人に課題が集まっています。</p></div>
+          </div>
+          <p className="src">出典：帝国データバンク札幌支店「北海道・生成AIに関する企業の動向調査（2026年3月）」、同社「生成AIに関する企業の動向調査（2026年3月）」。<a href="https://www.tdb.co.jp/report/economic/20260610-genai-hokkaido/">調査の詳細</a></p>
+        </div>
+      </section>
+
+
+      <section id="ax">
+        <div className="wrap">
+          <p className="sec-label mono"><b>02</b>AXの中身</p>
+          <h2><span className="ph">組織、生成AI、業務。</span><span className="ph">3つを分けずに、まとめて変えます。</span></h2>
+          <p className="sec-lead">研修の会社は人だけを、開発の会社は仕組みだけを、制度の会社は組織だけを扱います。AIが現場で使われる状態は、3つが重なったところにしか生まれません。</p>
+          <div className="rings">
+            <svg viewBox="0 0 480 470" role="img" aria-label="組織を変える、生成AIを使いこなす、業務を組み直す。3つの輪が重なる中心が、AIで動く組織">
+              <circle className="orbit" cx="240" cy="250" r="214" fill="none" stroke="#27407a" strokeWidth="1" strokeDasharray="2 9"/>
+              <circle className="ring r1" cx="240" cy="165" r="128"/>
+              <circle className="ring r2" cx="163" cy="300" r="128"/>
+              <circle className="ring r3" cx="317" cy="300" r="128"/>
+              <text x="240" y="92" textAnchor="middle" fontSize="19" fontWeight="700">組織を変える</text>
+              <text x="240" y="114" textAnchor="middle" fontSize="11" style={{ fontFamily: "var(--f-mono)", fill: "#a9b3c9", letterSpacing: ".12em" }}>ORGANIZATION</text>
+              <text x="112" y="350" textAnchor="middle" fontSize="19" fontWeight="700">生成AIを</text>
+              <text x="112" y="374" textAnchor="middle" fontSize="19" fontWeight="700">使いこなす</text>
+              <text x="368" y="350" textAnchor="middle" fontSize="19" fontWeight="700">業務を</text>
+              <text x="368" y="374" textAnchor="middle" fontSize="19" fontWeight="700">組み直す</text>
+              <circle cx="240" cy="255" r="5" fill="#e0562f"/>
+              <text x="240" y="238" textAnchor="middle" fontSize="15" fontWeight="800">AIで動く組織</text>
+            </svg>
+            <div className="ring-list">
+              <article>
+                <span className="mono">A</span><h3>組織を変える</h3>
+                <p>推進役を正式に任命し、管理職と「変える仕事、試してよい範囲、失敗時の責任」を紙にします。AIで成果を出した人が報われるよう、評価項目の案までつくります。</p>
+                <ul><li>推進役の任命</li><li>運用ルール</li><li>評価項目の案</li><li>経営の1枚</li></ul>
+              </article>
+              <article>
+                <span className="mono">B</span><h3>生成AIを使いこなす</h3>
+                <p>AIは、教育が要る新人です。何を読ませ、どこまで任せ、どうなれば合格かを決めます。会議の記録や顧客とのやり取りなど、社内に流れている情報をAIが使える形にためます。</p>
+                <ul><li>仕事の説明書</li><li>AIエージェント</li><li>社内情報の資産化</li></ul>
+              </article>
+              <article>
+                <span className="mono">C</span><h3>業務を組み直す</h3>
+                <p>業務を工程に分け、要らない工程を先になくし、人とAIの境界を決めます。新しいシステムが要る場合は、要件の整理と開発会社選びまでお手伝いします。</p>
+                <ul><li>業務の書き出し</li><li>人とAIの配置</li><li>要件の整理</li></ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section className="light" id="diff">
+        <div className="wrap">
+          <p className="sec-label mono"><b>03</b>ちがい</p>
+          <h2><span className="ph">使い方を教えて終わり、</span><span className="ph">にはしません。</span></h2>
+          <div className="diff">
+            <div className="diff-row head"><span className="k"></span><span className="a">よくあるAI支援</span><span className="b">サムライウタリのAX支援</span></div>
+            <div className="diff-row"><span className="k">変える対象</span><span className="a">個人のスキル、1つの作業</span><span className="b">部門の業務の流れと、経営の計画</span></div>
+            <div className="diff-row"><span className="k">手を動かす人</span><span className="a">支援会社が代わりにつくる</span><span className="b">御社の担当者ご本人。やり方が社内に残ります</span></div>
+            <div className="diff-row"><span className="k">成果の測り方</span><span className="a">研修の回数、AIの利用率</span><span className="b">始める前に御社と決めた、業務の数字</span></div>
+            <div className="diff-row"><span className="k">進む、やめる</span><span className="a">契約期間の終わりまで続く</span><span className="b">段階ごとに、続ける、対象を替える、やめるを御社が決める</span></div>
+            <div className="diff-row"><span className="k">終わり方</span><span className="a">支援が続くことが前提</span><span className="b">卒業の条件を、最初にお見せします</span></div>
+          </div>
+          <div className="wont">
+            <span className="mono">やらないこと</span>
+            <span className="x">AIの開発</span><span className="x">ツールの販売</span><span className="x">単発の研修</span>
+            <p>売りたい道具がないので、御社の業務から考えられます。人、時間、決める方がそろわない場合は、支援をおすすめせず、何がそろえば始められるかをお伝えします。</p>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="process">
+        <div className="wrap">
+          <p className="sec-label mono"><b>04</b>進め方</p>
+          <h2><span className="ph">小さく証明してから、</span><span className="ph">広げます。</span></h2>
+          <p className="sec-lead">最初から全社には広げません。1つの業務で出した数字とやり方を、次の範囲へ持っていきます。前の段階の条件がそろったときだけ、次へ進みます。</p>
+          <div className="stairs">
+            <div className="stair"><div className="when">30<small>日</small></div><h3>1つの業務で証明する</h3><p>社内に説明できる数字を1つ出します。</p></div>
+            <div className="stair"><div className="when">90<small>日</small></div><h3>1つの部門のやり方にする</h3><p>1人の成果を、ルールと責任の線で部門に定着させます。</p></div>
+            <div className="stair"><div className="when">6<small>か月</small></div><h3>業務の流れと経営に入れる</h3><p>流れを1本組み直し、AIを来期の計画と予算に入れます。</p></div>
+            <div className="stair"><div className="when">1<small>年</small></div><h3>自社だけで回す</h3><p>私たちがいなくても、点検と改善が回ります。ここが卒業です。</p></div>
+          </div>
+          <div className="first">
+            <div>
+              <span className="mono" style={{ color: "var(--shu)" }}>最初の一歩</span>
+              <h3>着手診断（1.5日）</h3>
+              <p>1.5日で効果は証明しません。「30日の実証を始められる状態か」を8つの項目で確かめ、計画を合意します。御社にうかがい、その場で1つの業務を試作してお見せします。</p>
+            </div>
+            <ol>
+              <li>経営者の方と、動かしたい事業の数字と「続行を決める方」を決める</li>
+              <li>対象の部門で業務を書き出し、AIに任せる候補を3つ選ぶ</li>
+              <li>候補から1つを工程に分け、過去の1件を題材にその場で試作する</li>
+              <li>30日の実証計画と合格ラインを合意し、進むかどうかを経営者の方が決める</li>
+            </ol>
+          </div>
+          <p className="grad"><b>卒業の条件の例：</b>週次と月次の点検が、私たちの同席なしで3か月続いた。推進役が後任を1人育て、後任が業務を1つAI化した。</p>
+        </div>
+      </section>
+
+
+      <section className="light" id="native">
+        <div className="wrap">
+          <p className="sec-label mono"><b>05</b>私たちの実践</p>
+          <h2><span className="ph">まず、自分たちの会社で</span><span className="ph">やっています。</span></h2>
+          <p className="sec-lead">サムライウタリは、AIがあることを前提に仕事を組んでいる会社です。御社にお渡しする進め方は、自社の業務でも試しながら磨いています。</p>
+          <div className="native">
+            <div className="log" aria-label="サムライウタリの社内でAIが担っている仕事の例">
+              <div className="log-title mono"><span>samurai-utari / 日々の業務</span><span>人＋AI</span></div>
+              <div className="row"><span className="tag">調査</span><span>お会いする企業の公開情報を読み、課題の仮説を出典つきでまとめる</span></div>
+              <div className="row"><span className="tag">資料</span><span>論点の整理から、提案資料の下書きまで</span></div>
+              <div className="row"><span className="tag">記録</span><span>音声メモを、毎朝記録へ</span></div>
+              <div className="row"><span className="tag">進行</span><span>平日の朝、今日やる3つを通知する</span></div>
+              <div className="row"><span className="tag" style={{ color: "var(--shu)" }}>人</span><span>お客様に出すもの、送るものは、必ず人が確かめてから</span></div>
+            </div>
+            <div className="pts">
+              <div><h3>AIと働くことが、当たり前の世代です</h3><p>代表は1997年生まれ。これまで約500名の大学生と若手社会人の育成に関わってきました。必要な場面では、基準を満たした若手がプロジェクトに加わります。</p></div>
+              <div><h3>うまくいかなかったことも、お渡しします</h3><p>どの業務は任せられ、どこで人の確認が要ったか。自社で試した記録を、そのまま支援の材料にしています。</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="works">
+        <div className="wrap">
+          <p className="sec-label mono"><b>06</b>これまでの仕事</p>
+          <h2><span className="ph">AI、組織、育成。</span><span className="ph">それぞれの現場で担当してきました。</span></h2>
+          <div className="works">
+            <div className="work"><span className="mono">AIの実装</span><div className="big">4時間 <i>→</i> 10分</div><p>ライブ配信事務所グループ。売上の算出ルールを整理し、生成AIを使って経営管理のアプリを開発。月次の集計を自動化し、運用の体制まで整えました。</p></div>
+            <div className="work"><span className="mono">組織・人事</span><div className="big">約1年で<br />新制度へ</div><p>サイン・看板の大手メーカー。中期経営計画に合わせて等級、評価、報酬の制度と教育体系の見直しを支援しました。</p></div>
+            <div className="work"><span className="mono">人材育成</span><div className="big">全8回<br />16時間</div><p>コンサルティング会社のDX研修をゼロから設計。受講者が、実際に動くツールと業務の成果物を完成させました。</p></div>
+          </div>
+          <div className="honest">
+            <b>私たちは、駆け出しの会社です。</b>
+            上は、代表の藤野がこれまでに担当してきた仕事です。AX支援としての事例は、これからご一緒する会社とつくっていきます。だから最初の2社には、藤野が直接入ります。目指しているのは、北海道で、ゆくゆくは地方で、いちばん頼られるAXの会社です。
+          </div>
+        </div>
+      </section>
+
+
+      <section className="light" id="person">
+        <div className="wrap">
+          <p className="sec-label mono"><b>07</b>担当</p>
+          <div className="person">
+            <h3>藤野 悠生<small>YUKI FUJINO ／ 代表取締役</small></h3>
+            <dl>
+              <dt>学び</dt><dd>広島大学 経済学部 卒業。東京大学 松尾・岩澤研究室「AXエバンジェリスト講座（AXEL）」修了（2026年12月）</dd>
+              <dt>仕事</dt><dd>2023年から経営コンサルタントとして、製薬、自動車、保険、人材育成の大手企業で、新規事業の構想から事業化の判断までを支援</dd>
+              <dt>経営</dt><dd>大学卒業後に独立。2024年、札幌で株式会社サムライウタリを設立</dd>
+              <dt>育成</dt><dd>学生時代から6年以上、地方の大学生と若手社会人の起業とキャリアを支援</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <p className="closing">
+        AIを入れた会社から、<em>AIで動く</em>会社へ。
+      </p>
+    </div>
+  );
+}
