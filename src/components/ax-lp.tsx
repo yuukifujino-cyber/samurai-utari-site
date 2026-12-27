@@ -394,10 +394,10 @@ export function AxLp() {
           <h2><span className="ph">小さく証明してから、</span><span className="ph">広げます。</span></h2>
           <p className="sec-lead">最初から全社には広げません。1つの業務で出した数字とやり方を、次の範囲へ持っていきます。前の段階の条件がそろったときだけ、次へ進みます。</p>
           <div className="stairs">
-            <Rise className="stair" delay={0.00}><div className="when">30<small>日</small></div><h3>1つの業務で証明する</h3><p>社内に説明できる数字を1つ出します。</p></Rise>
-            <Rise className="stair" delay={0.12}><div className="when">90<small>日</small></div><h3>1つの部門のやり方にする</h3><p>1人の成果を、ルールと責任の線で部門に定着させます。</p></Rise>
-            <Rise className="stair" delay={0.24}><div className="when">6<small>か月</small></div><h3>業務の流れと経営に入れる</h3><p>流れを1本組み直し、AIを来期の計画と予算に入れます。</p></Rise>
-            <Rise className="stair" delay={0.36}><div className="when">1<small>年</small></div><h3>自社だけで回す</h3><p>私たちがいなくても、点検と改善が回ります。ここが卒業です。</p></Rise>
+            <Rise className="stair" delay={0.00}><div className="when">1<small>か月目</small></div><h3>現在地を確かめる</h3><p>着手診断。現在地と課題を確かめ、30日の実証計画をつくります。</p></Rise>
+            <Rise className="stair" delay={0.12}><div className="when">2<small>か月目</small></div><h3>1つの業務で証明する</h3><p>30日の実証。社内に説明できる数字を1つ出します。</p></Rise>
+            <Rise className="stair" delay={0.24}><div className="when">3〜7<small>か月目</small></div><h3>1つの部門のやり方にする</h3><p>1人の成果を、ルールと責任の線で部門に定着させます。</p></Rise>
+            <Rise className="stair" delay={0.36}><div className="when">8<small>か月目〜</small></div><h3>流れを組み直し、自社だけで回す</h3><p>業務の流れを組み直し、AIを来期の計画と予算に入れます。目安は半年から1年。私たちがいなくても回れば、卒業です。</p></Rise>
           </div>
           <ScrollFadeIn className="first">
             <div>
