@@ -443,13 +443,6 @@ export function AxLp() {
               <p className="fly-note">データレイクの中身はお見せできませんが、この仕組みのつくり方は、そのまま御社にお渡しします。</p>
             </div>
           </ScrollFadeIn>
-          <ScrollFadeIn className="native">
-            <div className="pts">
-              <div><h3>AIと働くことが、当たり前の世代です</h3><p>代表は1997年生まれ。これまで約500名の大学生と若手社会人の育成に関わってきました。必要な場面では、基準を満たした若手がプロジェクトに加わります。</p></div>
-              <div><h3>うまくいかなかったことも、お渡しします</h3><p>どの業務は任せられ、どこで人の確認が要ったか。自社で試した記録を、そのまま支援の材料にしています。</p></div>
-              <p className="early">どれも、始めたばかりの仕組みです。時間がどれだけ減ったかは、測ってからここに載せます。</p>
-            </div>
-          </ScrollFadeIn>
         </div>
       </section>
 
