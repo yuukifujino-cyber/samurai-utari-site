@@ -211,6 +211,55 @@ function FigWork() {
   );
 }
 
+// 自社の土台の図。真ん中の台帳のまわりを、ためる、磨く、使う、また、たまるが回る
+const flyNodes = [
+  { n: "01", t: "ためる", d: "声のメモ、会議、日々の判断", x: 360, y: 70 },
+  { n: "02", t: "磨く", d: "週に1度、まとめ直す仕組み", x: 550, y: 260 },
+  { n: "03", t: "使う", d: "AIが同じ基準で、調査や資料を進める", x: 360, y: 450 },
+  { n: "04", t: "また、たまる", d: "使った結果と人の直しが、台帳に戻る", x: 170, y: 260 },
+];
+
+function Flywheel() {
+  const orbit = "M360 70 A190 190 0 1 1 359.9 70";
+  return (
+    <svg className="fly-svg" viewBox="90 0 540 520" role="img" aria-label="ひとつの台帳を真ん中に、ためる、磨く、使う、また、たまるが回り続ける図">
+      <circle className="halo" cx="360" cy="260" r="128" />
+      <circle className="halo" cx="360" cy="260" r="96" />
+      <motion.path
+        className="orbit"
+        d={orbit}
+        initial={{ pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 2.2, ease: "easeInOut" }}
+      />
+      <path className="chev" d="M494.7 118.2 L498.6 129.9 L486.9 126.0 M501.8 394.7 L490.1 398.6 L494.0 386.9 M225.3 401.8 L221.4 390.1 L233.1 394.0 M218.2 125.3 L229.9 121.4 L226.0 133.1" />
+      <path className="spoke" d="M360 78 V196 M542 260 H446 M360 442 V318 M178 260 H274" />
+      {/* 台帳（データの基盤）を、重ねた層で描く */}
+      <g className="core">
+        <path d="M282 232 V288 A78 20 0 0 0 438 288 V232" />
+        <path d="M282 251 A78 20 0 0 0 438 251 M282 270 A78 20 0 0 0 438 270" />
+        <ellipse className="top" cx="360" cy="232" rx="78" ry="20" />
+      </g>
+      <text className="core-t" x="360" y="237" textAnchor="middle">台帳</text>
+      <text className="core-s" x="360" y="338" textAnchor="middle">一次情報をためる、ひとつの場所</text>
+      {flyNodes.map((node) => (
+        <circle key={node.n} className="node" cx={node.x} cy={node.y} r="6" />
+      ))}
+      {/* 上下の名前は横書き、左右の名前は縦書き */}
+      <text className="nt" x="360" y="44" textAnchor="middle"><tspan className="nn">01</tspan><tspan dx="8">ためる</tspan></text>
+      <text className="nt" x="360" y="496" textAnchor="middle"><tspan className="nn">03</tspan><tspan dx="8">使う</tspan></text>
+      <text className="nn" x="588" y="216" textAnchor="middle">02</text>
+      <text className="nt" x="588" y="260" textAnchor="middle" writingMode="vertical-rl">磨く</text>
+      <text className="nn" x="132" y="164" textAnchor="middle">04</text>
+      <text className="nt" x="132" y="260" textAnchor="middle" writingMode="vertical-rl">また、たまる</text>
+      <circle className="runner" r="4">
+        <animateMotion dur="16s" repeatCount="indefinite" path={orbit} />
+      </circle>
+    </svg>
+  );
+}
+
 export function AxLp() {
   return (
     <MotionConfig reducedMotion="user">
@@ -380,9 +429,30 @@ export function AxLp() {
           <p className="sec-label"><b>05</b>私たちの実践<i>/ Practice</i></p>
           <h2><span className="ph">まず、自分たちの会社で</span><span className="ph">やっています。</span></h2>
           <p className="sec-lead">サムライウタリは、AIがあることを前提に仕事を組んでいる会社です。御社にお渡しする進め方は、自社の業務でも試しながら磨いています。</p>
+          <ScrollFadeIn className="fly">
+            <div className="fly-fig">
+              <Flywheel />
+              <ol className="fly-legend">
+                {flyNodes.map((node) => (
+                  <li key={node.n}><b>{node.n}</b><span>{node.t}</span>{node.d}</li>
+                ))}
+              </ol>
+            </div>
+            <div className="fly-text">
+              <span className="tag">サムライウタリの土台</span>
+              <h3>道具は、誰でも買えます。<br />たまった判断と文脈は、買えません。</h3>
+              <p>代表の声のメモ、会議、日々の判断を、ひとつの台帳にためています。AIはその台帳を読んでから動くので、調査も資料も、同じ基準で進みます。使った結果と人が直したところは、また台帳に戻ります。価値観、優先順位、最後の決定は、人が担います。</p>
+              <ul>
+                <li>AIが新しくなっても、たまった一次情報はそのまま渡せる</li>
+                <li>人が増えても、同じ判断の基準を共有できる</li>
+                <li>回すほど、任せられる範囲を広げていける</li>
+              </ul>
+              <p className="fly-note">台帳の中身はお見せできませんが、この仕組みのつくり方は、そのまま御社にお渡しします。</p>
+            </div>
+          </ScrollFadeIn>
           <ScrollFadeIn className="case">
             <div className="case-head">
-              <span className="tag">自社の例：代表の毎日の仕事</span>
+              <span className="tag">この土台の上で、毎日回っている例</span>
               <h3>声のメモから、今日やる3つまで</h3>
             </div>
             <motion.span
@@ -415,12 +485,6 @@ export function AxLp() {
             <div className="fact"><b>毎朝</b><p>記録の取り込みと、止まっている仕事の見回りが、自動で動きます。</p></div>
           </ScrollFadeIn>
           <ScrollFadeIn className="native">
-            <div className="log" aria-label="サムライウタリの社内で、ほかに回している仕組み">
-              <div className="log-title"><span>ほかに回している仕組み</span><span>人とAI</span></div>
-              <div className="row"><span className="tag">調査</span><span>お会いする企業の公開情報を読み、課題の仮説を出典つきでまとめる</span></div>
-              <div className="row"><span className="tag">資料</span><span>論点の整理から、提案資料の下書きまで</span></div>
-              <div className="row"><span className="tag hito">人</span><span>お客様に出すもの、送るものは、必ず人が確かめてから</span></div>
-            </div>
             <div className="pts">
               <div><h3>AIと働くことが、当たり前の世代です</h3><p>代表は1997年生まれ。これまで約500名の大学生と若手社会人の育成に関わってきました。必要な場面では、基準を満たした若手がプロジェクトに加わります。</p></div>
               <div><h3>うまくいかなかったことも、お渡しします</h3><p>どの業務は任せられ、どこで人の確認が要ったか。自社で試した記録を、そのまま支援の材料にしています。</p></div>

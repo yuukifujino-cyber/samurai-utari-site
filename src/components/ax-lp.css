@@ -213,6 +213,44 @@
 .axlp .native .pts p{font-size:15px;line-height:2.1}
 @media(max-width:860px){.axlp .native{grid-template-columns:1fr}}
 
+/* 05 自社の土台：台帳を真ん中にしたフライホイール */
+.axlp .fly{margin-top:clamp(48px,6vw,72px);background:var(--deep);color:rgba(255,255,255,.86);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,36px);align-items:center;padding:clamp(24px,3vw,44px)}
+.axlp .fly-svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.axlp .fly-legend{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;border-top:1px solid rgba(255,255,255,.18)}
+.axlp .fly-legend li{font-size:13px;line-height:1.75;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8)}
+.axlp .fly-legend b{font-family:var(--f-en);font-weight:400;font-size:11px;letter-spacing:.2em;color:var(--kraft);margin-right:8px}
+.axlp .fly-legend span{display:block;font-size:15px;letter-spacing:.1em;color:#fff}
+.axlp .fly-legend li b{float:left;line-height:2.3}
+.axlp .fly-svg .halo{fill:none;stroke:rgba(255,255,255,.08);stroke-width:1}
+.axlp .fly-svg .orbit{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1}
+.axlp .fly-svg .chev{fill:none;stroke:var(--kraft);stroke-width:1.2}
+.axlp .fly-svg .spoke{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:2 5}
+.axlp .fly-svg .core path{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.75);stroke-width:1}
+.axlp .fly-svg .core .top{fill:rgba(232,223,201,.16);stroke:var(--kraft);stroke-width:1}
+.axlp .fly-svg text{font-family:var(--f-serif);fill:#fff}
+.axlp .fly-svg .core-t{font-size:16px;letter-spacing:.3em;fill:var(--kraft)}
+.axlp .fly-svg .core-s{font-size:13.5px;letter-spacing:.08em;fill:rgba(255,255,255,.7)}
+.axlp .fly-svg .node{fill:var(--kraft)}
+.axlp .fly-svg .nt{font-size:24px;letter-spacing:.12em}
+.axlp .fly-svg .nn{font-family:var(--f-en);font-size:13px;letter-spacing:.2em;fill:var(--kraft)}
+.axlp .fly-svg .nd{font-size:14.5px;letter-spacing:.04em;fill:rgba(255,255,255,.72)}
+.axlp .fly-svg .runner{fill:#fff}
+.axlp .fly-text .tag{font-size:13px;letter-spacing:.2em;color:var(--kraft)}
+.axlp .fly-text h3{color:#fff;font-weight:400;font-size:clamp(21px,2.4vw,28px);line-height:1.7;margin-top:10px;letter-spacing:.08em}
+.axlp .fly-text p{font-size:14.5px;line-height:2.05;margin-top:18px}
+.axlp .fly-text ul{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.18)}
+.axlp .fly-text li{font-size:14px;line-height:1.75;padding:12px 0 12px 18px;border-bottom:1px solid rgba(255,255,255,.18);color:#fff;position:relative}
+.axlp .fly-text li::before{content:"";position:absolute;left:0;top:1.45em;width:6px;height:1px;background:var(--kraft)}
+.axlp .fly-text .fly-note{font-size:13px;line-height:1.9;color:rgba(255,255,255,.7)}
+@media(max-width:900px){.axlp .fly{grid-template-columns:1fr}}
+@media(max-width:520px){.axlp .fly{padding:20px 14px 24px}.axlp .fly-svg .core-s{font-size:16px}.axlp .fly-legend{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.axlp .fly-svg .runner{display:none}}
+.axlp .case{margin-top:clamp(20px,2.4vw,28px)!important}
+.axlp .native{grid-template-columns:1fr!important}
+.axlp .native .pts{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.axlp .native .pts .early{grid-column:1/-1;max-width:44em}
+@media(max-width:860px){.axlp .native .pts{grid-template-columns:1fr}}
+
 /* 05 自社の例：1つの業務を、AIと人の流れで見せる */
 .axlp .case{position:relative;margin-top:clamp(48px,6vw,72px);background:#fff;border:1px solid var(--line);padding:clamp(24px,3.4vw,44px)}
 .axlp .case-head .tag{font-size:13px;letter-spacing:.2em;color:var(--shu)}
