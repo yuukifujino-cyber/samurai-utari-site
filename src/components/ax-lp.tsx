@@ -140,6 +140,69 @@ function Rings() {
   );
 }
 
+// A・B・Cの小さな図。線だけで描き、生成り色で要点を示す
+function FigOrg() {
+  return (
+    <svg viewBox="0 0 280 120" role="img" aria-label="経営と現場のあいだに推進役を置く図">
+      <path className="ln" d="M140 24 V52 M60 52 H220 M60 52 V66 M140 52 V62 M220 52 V66 M140 78 V96 M100 96 H180 M100 96 V102 M180 96 V102" />
+      <circle className="nd" cx="140" cy="18" r="6" />
+      <circle className="nd" cx="60" cy="72" r="6" />
+      <circle className="nd" cx="220" cy="72" r="6" />
+      <circle className="key" cx="140" cy="70" r="8" />
+      <circle className="nd" cx="100" cy="108" r="5" />
+      <circle className="nd" cx="180" cy="108" r="5" />
+      <text x="154" y="22">経営</text>
+      <text className="k" x="156" y="74">推進役</text>
+      <text x="22" y="96">管理職</text>
+      <text x="234" y="96">管理職</text>
+    </svg>
+  );
+}
+
+function FigAi() {
+  return (
+    <svg viewBox="0 0 280 120" role="img" aria-label="仕事の説明書を読ませ、AIに任せ、合格の線で確かめる図">
+      <rect className="bx" x="4" y="44" width="76" height="42" />
+      <rect className="bx" x="102" y="44" width="76" height="42" />
+      <rect className="bx key-line" x="200" y="44" width="76" height="42" />
+      <path className="ln" d="M80 65 H98 M178 65 H196" />
+      <path className="ar" d="M94 61 L99 65 L94 69 M192 61 L197 65 L192 69" />
+      <text x="42" y="69" textAnchor="middle">説明書</text>
+      <text x="140" y="69" textAnchor="middle">AI</text>
+      <text className="k" x="238" y="69" textAnchor="middle">合格の線</text>
+      <text className="s" x="42" y="32" textAnchor="middle">読ませる</text>
+      <text className="s" x="140" y="32" textAnchor="middle">任せる</text>
+      <text className="s" x="238" y="32" textAnchor="middle">確かめる</text>
+      <path className="ln dash" d="M238 86 V104 H42 V86" />
+      <text className="s" x="140" y="116" textAnchor="middle">足りなければ、説明書を直す</text>
+    </svg>
+  );
+}
+
+function FigWork() {
+  const xs = [58, 98, 138, 178, 218, 258];
+  return (
+    <svg viewBox="0 0 280 120" role="img" aria-label="いまはすべて人が行う6つの工程を、なくす工程、AIに任せる工程、人が決める工程に引き直す図">
+      <text className="s" x="4" y="34">いま</text>
+      <text className="s" x="4" y="90">あと</text>
+      <path className="ln" d="M58 30 H258 M58 86 H258" />
+      {xs.map((x) => (
+        <circle key={`a${x}`} className="nd" cx={x} cy="30" r="7" />
+      ))}
+      <circle className="nd" cx="58" cy="86" r="7" />
+      <circle className="nd dash" cx="98" cy="86" r="7" />
+      <path className="ln" d="M94 82 L102 90 M102 82 L94 90" />
+      <circle className="ai" cx="138" cy="86" r="7" />
+      <circle className="ai" cx="178" cy="86" r="7" />
+      <circle className="key" cx="218" cy="86" r="7" />
+      <circle className="nd" cx="258" cy="86" r="7" />
+      <text className="s" x="98" y="110" textAnchor="middle">なくす</text>
+      <text className="s" x="158" y="110" textAnchor="middle">AIに任せる</text>
+      <text className="s k" x="222" y="110" textAnchor="middle">人が決める</text>
+    </svg>
+  );
+}
+
 export function AxLp() {
   return (
     <MotionConfig reducedMotion="user">
@@ -208,27 +271,48 @@ export function AxLp() {
         <div className="wrap">
           <p className="sec-label"><b>02</b>AXの中身<i>/ What</i></p>
           <h2><span className="ph">組織、生成AI、業務。</span><span className="ph">3つを分けずに、まとめて変えます。</span></h2>
-          <p className="sec-lead">研修の会社は人だけを、開発の会社は仕組みだけを、制度の会社は組織だけを扱います。AIが現場で使われる状態は、3つが重なったところにしか生まれません。</p>
           <ScrollFadeIn className="rings">
             <Rings />
-            <div className="ring-list">
-              <article>
-                <span className="mono">A</span><h3>組織を変える</h3>
-                <p>推進役を正式に任命し、管理職と「変える仕事、試してよい範囲、失敗時の責任」を紙にします。AIで成果を出した人が報われるよう、評価項目の案までつくります。</p>
-                <ul><li>推進役の任命</li><li>運用ルール</li><li>評価項目の案</li><li>経営の1枚</li></ul>
-              </article>
-              <article>
-                <span className="mono">B</span><h3>生成AIを使いこなす</h3>
-                <p>AIは、教育が要る新人です。何を読ませ、どこまで任せ、どうなれば合格かを決めます。会議の記録や顧客とのやり取りなど、社内に流れている情報をAIが使える形にためます。</p>
-                <ul><li>仕事の説明書</li><li>AIエージェント</li><li>社内情報の資産化</li></ul>
-              </article>
-              <article>
-                <span className="mono">C</span><h3>業務を組み直す</h3>
-                <p>業務を工程に分け、要らない工程を先になくし、人とAIの境界を決めます。新しいシステムが要る場合は、要件の整理と開発会社選びまでお手伝いします。</p>
-                <ul><li>業務の書き出し</li><li>人とAIの配置</li><li>要件の整理</li></ul>
-              </article>
+            <div>
+              <p className="rings-lead">研修の会社は人だけを、開発の会社は仕組みだけを、制度の会社は組織だけを扱います。AIが現場で使われる状態は、3つが重なったところにしか生まれません。</p>
+              <p className="rings-note">3つの輪が重なる真ん中が、<b>AIで動く組織</b>です。</p>
             </div>
           </ScrollFadeIn>
+          <div className="pillars">
+            <Rise className="pillar" delay={0.00}>
+              <p className="pillar-head"><span className="mono">A</span></p>
+              <h3>組織を変える</h3>
+              <div className="fig">
+                <FigOrg />
+                <p className="fig-cap">経営と現場のあいだに、推進役を正式に置く</p>
+              </div>
+              <p>推進役を正式に任命し、管理職と「変える仕事、試してよい範囲、失敗時の責任」を紙にします。AIで成果を出した人が報われるよう、評価項目の案までつくります。</p>
+              <p className="keep">御社に残るもの</p>
+              <ul><li>推進役の任命</li><li>運用ルール</li><li>評価項目の案</li><li>経営の1枚</li></ul>
+            </Rise>
+            <Rise className="pillar" delay={0.15}>
+              <p className="pillar-head"><span className="mono">B</span></p>
+              <h3>生成AIを使いこなす</h3>
+              <div className="fig">
+                <FigAi />
+                <p className="fig-cap">読ませるもの、任せる範囲、合格の線を決める</p>
+              </div>
+              <p>AIは、教育が要る新人です。何を読ませ、どこまで任せ、どうなれば合格かを決めます。会議の記録や顧客とのやり取りなど、社内に流れている情報をAIが使える形にためます。</p>
+              <p className="keep">御社に残るもの</p>
+              <ul><li>仕事の説明書</li><li>AIエージェント</li><li>社内情報の資産化</li></ul>
+            </Rise>
+            <Rise className="pillar" delay={0.30}>
+              <p className="pillar-head"><span className="mono">C</span></p>
+              <h3>業務を組み直す</h3>
+              <div className="fig">
+                <FigWork />
+                <p className="fig-cap">工程ごとに、なくす、AIに任せる、人が決めるを引き直す</p>
+              </div>
+              <p>業務を工程に分け、要らない工程を先になくし、人とAIの境界を決めます。新しいシステムが要る場合は、要件の整理と開発会社選びまでお手伝いします。</p>
+              <p className="keep">御社に残るもの</p>
+              <ul><li>業務の書き出し</li><li>人とAIの配置</li><li>要件の整理</li></ul>
+            </Rise>
+          </div>
         </div>
       </section>
 
