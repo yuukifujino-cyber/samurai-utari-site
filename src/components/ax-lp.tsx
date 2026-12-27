@@ -265,15 +265,16 @@ export function AxLp() {
         <div className="wrap">
           <div>
             <p className="eyebrow rise-1">AX Support / Sapporo</p>
-            <h1 className="rise-2"><span className="ph">AXの推進室を、</span><br /><span className="ph"><em>社外に</em>持ちませんか。</span></h1>
+            <h1 className="rise-2"><span className="ph">AI推進室を、</span><br /><span className="ph"><em>社内に一緒に</em></span><span className="ph">つくりませんか。</span></h1>
             <span className="stroke" aria-hidden="true"></span>
             <div className="rise-3">
-            <p className="lead">AIを全社で進める専任の部署を、いまいる人だけでつくるのは簡単ではありません。<br />サムライウタリは、御社の<b>AX（AIによる組織変革）の推進室</b>として現場に入り、業務の流れ、人の役割、評価、経営の計画までを一緒に組み直します。北海道の中堅企業のための支援です。</p>
+            <p className="hero-sub">地方の会社のAIの定着を、御社と一緒にやりきります。</p>
+            <p className="lead"><span className="ph">AIを全社で進める専任の部署を、</span><span className="ph">いまいる人だけでつくるのは</span><span className="ph">簡単ではありません。</span><br /><span className="ph">サムライウタリは現場に入り、</span><span className="ph">御社の中に<b>AI推進室</b>を</span><span className="ph">一緒につくります。</span><span className="ph">業務の流れ、人の役割、</span><span className="ph">評価、経営の計画までを、</span><span className="ph">御社の方と組み直します。</span><span className="ph">私たちはこれを、</span><span className="ph">AX（AIによる組織変革）と</span><span className="ph">呼んでいます。</span><span className="ph">北海道の中堅企業のための</span><span className="ph">支援です。</span></p>
             <div className="cta">
               <a className="btn" href="#contact">まずは1時間、相談する</a>
               <a className="btn ghost" href="#process">進め方を見る</a>
             </div>
-            <p className="hero-note">AIの開発、ツールの販売、単発の研修は行いません。</p>
+            <p className="hero-note"><span className="ph">ツールの販売、単発の研修は行いません。</span><span className="ph">必要な仕組みの開発も、お受けします。</span></p>
             </div>
           </div>
 
@@ -336,7 +337,7 @@ export function AxLp() {
                 <FigOrg />
                 <p className="fig-cap">経営と現場のあいだに、推進役を正式に置く</p>
               </div>
-              <p>推進役を正式に任命し、管理職と「変える仕事、試してよい範囲、失敗時の責任」を紙にします。AIで成果を出した人が報われるよう、評価項目の案までつくります。</p>
+              <p><span className="ph">推進役を正式に任命し、</span><span className="ph">管理職と「変える仕事、</span><span className="ph">試してよい範囲、</span><span className="ph">失敗時の責任」を</span><span className="ph">紙にします。</span><span className="ph">AIで成果を出した人が</span><span className="ph">報われるよう、</span><span className="ph">評価項目の案まで</span><span className="ph">つくります。</span></p>
               <p className="keep">御社に残るもの</p>
               <ul><li>推進役の任命</li><li>運用ルール</li><li>評価項目の案</li><li>経営の1枚</li></ul>
             </Rise>
@@ -347,7 +348,7 @@ export function AxLp() {
                 <FigAi />
                 <p className="fig-cap">読ませるもの、任せる範囲、合格の線を決める</p>
               </div>
-              <p>AIは、教育が要る新人です。何を読ませ、どこまで任せ、どうなれば合格かを決めます。会議の記録や顧客とのやり取りなど、社内に流れている情報をAIが使える形にためます。</p>
+              <p><span className="ph">AIは、教育が要る新人です。</span><span className="ph">何を読ませ、</span><span className="ph">どこまで任せ、</span><span className="ph">どうなれば合格かを</span><span className="ph">決めます。</span><span className="ph">会議の記録や</span><span className="ph">顧客とのやり取りなど、</span><span className="ph">社内に流れている情報を</span><span className="ph">AIが使える形にためます。</span></p>
               <p className="keep">御社に残るもの</p>
               <ul><li>仕事の説明書</li><li>AIエージェント</li><li>社内情報の資産化</li></ul>
             </Rise>
@@ -358,7 +359,7 @@ export function AxLp() {
                 <FigWork />
                 <p className="fig-cap">工程ごとに、なくす、AIに任せる、人が決めるを引き直す</p>
               </div>
-              <p>業務を工程に分け、要らない工程を先になくし、人とAIの境界を決めます。新しいシステムが要る場合は、要件の整理と開発会社選びまでお手伝いします。</p>
+              <p><span className="ph">業務を工程に分け、</span><span className="ph">要らない工程を先になくし、</span><span className="ph">人とAIの境界を決めます。</span><span className="ph">まず御社の担当者が</span><span className="ph">つくれるようになるまで、</span><span className="ph">隣でご一緒します。</span><span className="ph">担当者にはつくれない仕組みは、</span><span className="ph">私たちが開発もできます。</span></p>
               <p className="keep">御社に残るもの</p>
               <ul><li>業務の書き出し</li><li>人とAIの配置</li><li>要件の整理</li></ul>
             </Rise>
@@ -374,14 +375,14 @@ export function AxLp() {
           <ScrollFadeIn className="diff">
             <div className="diff-row head"><span className="k"></span><span className="a">よくあるAI支援</span><span className="b">サムライウタリのAX支援</span></div>
             <div className="diff-row"><span className="k">変える対象</span><span className="a">個人のスキル、1つの作業</span><span className="b">部門の業務の流れと、経営の計画</span></div>
-            <div className="diff-row"><span className="k">手を動かす人</span><span className="a">支援会社が代わりにつくる</span><span className="b">御社の担当者ご本人。やり方が社内に残ります</span></div>
+            <div className="diff-row"><span className="k">手を動かす人</span><span className="a">支援会社が、すべて代わりにつくる</span><span className="b"><span className="ph">つくるのは、御社の方ご本人。</span><span className="ph">やり方が社内に残ります。</span><span className="ph">推進の仕事は、</span><span className="ph">私たちが引き受ける形も選べます</span></span></div>
             <div className="diff-row"><span className="k">成果の測り方</span><span className="a">研修の回数、AIの利用率</span><span className="b">始める前に御社と決めた、業務の数字</span></div>
             <div className="diff-row"><span className="k">進む、やめる</span><span className="a">契約期間の終わりまで続く</span><span className="b">段階ごとに、続ける、対象を替える、やめるを御社が決める</span></div>
             <div className="diff-row"><span className="k">終わり方</span><span className="a">支援が続くことが前提</span><span className="b">卒業の条件を、最初にお見せします</span></div>
           </ScrollFadeIn>
           <ScrollFadeIn className="wont">
             <span className="tag">やらないこと</span>
-            <span className="x">AIの開発</span><span className="x">ツールの販売</span><span className="x">単発の研修</span>
+            <span className="x">ツールの販売</span><span className="x">単発の研修</span>
             <p>売りたい道具がないので、御社の業務から考えられます。人、時間、決める方がそろわない場合は、支援をおすすめせず、何がそろえば始められるかをお伝えします。</p>
           </ScrollFadeIn>
         </div>
@@ -399,6 +400,22 @@ export function AxLp() {
             <Rise className="stair" delay={0.12}><div className="when">3〜7<small>か月目</small></div><h3>部門の基準にする</h3><p><span className="ph">1人の成果を、</span><span className="ph">ルールと責任の線で</span><span className="ph">部門のやり方にします。</span></p></Rise>
             <Rise className="stair" delay={0.24}><div className="when">8<small>か月目〜</small></div><h3>経営戦略の基準にする</h3><p><span className="ph">業務の流れを組み直し、</span><span className="ph">AIを来期の計画と</span><span className="ph">予算に入れます。</span><span className="ph">目安は半年から1年。</span><span className="ph">私たちがいなくても回れば、</span><span className="ph">卒業です。</span></p></Rise>
           </div>
+          <ScrollFadeIn className="ways">
+            <div className="ways-head">
+              <span className="tag">半年の進め方</span>
+              <h3><span className="ph">支援の形は、</span><span className="ph">2つから選べます。</span></h3>
+            </div>
+            <div className="ways-cards">
+              <div className="way"><h4>育てる</h4><p><span className="ph">御社の推進メンバーを育てます。</span><span className="ph">自分の業務で試し、</span><span className="ph">自分でつくれるようになるまで、</span><span className="ph">隣でご一緒します。</span></p></div>
+              <div className="way"><h4>一緒に進める</h4><p><span className="ph">私たちの担当がつき、</span><span className="ph">推進の仕事も引き受けます。</span><span className="ph">御社とひとつのチームになって</span><span className="ph">進めます。</span></p></div>
+            </div>
+            <dl className="ways-rhythm">
+              <div><dt>毎週</dt><dd>現場で試して、一緒に直す</dd></div>
+              <div><dt>毎月</dt><dd>経営者の方と数字を見て、計画を直す</dd></div>
+              <div><dt>支え</dt><dd>部門の勉強会と、うまくいった型の共有</dd></div>
+            </dl>
+            <p className="ways-note"><span className="ph">どちらの形でも、</span><span className="ph">つくって出来を確かめるのは、</span><span className="ph">御社の方です。</span></p>
+          </ScrollFadeIn>
           <ScrollFadeIn className="first">
             <div>
               <span className="tag">最初の一歩</span>
@@ -471,7 +488,7 @@ export function AxLp() {
           </ScrollFadeIn>
           <ScrollFadeIn className="honest">
             <b>私たちは、駆け出しの会社です。</b>
-            上は、代表の藤野がこれまでに担当してきた仕事です。AX支援としての事例は、これからご一緒する会社とつくっていきます。だから最初の2社には、藤野が直接入ります。目指しているのは、北海道で、ゆくゆくは地方で、いちばん頼られるAXの会社です。
+            上は、代表の藤野がこれまでに担当してきた仕事です。AX支援としての事例は、これからご一緒する会社とつくっていきます。目指しているのは、北海道で、ゆくゆくは地方で、いちばん頼られるAXの会社です。
           </ScrollFadeIn>
         </div>
       </section>
