@@ -108,7 +108,7 @@ const ringCircles = [
 
 function Rings() {
   return (
-    <svg viewBox="0 0 480 470" role="img" aria-label="組織を変える、生成AIを使いこなす、業務を組み直す。3つの輪が重なる中心が、AIで動く組織">
+    <svg viewBox="0 0 480 470" role="img" aria-label="組織を変える、生成AIを使いこなす、業務を組み直す。3つの輪が重なる中心が、AIと共創する組織">
       {ringCircles.map((c, i) => (
         <motion.circle
           key={c.cls}
@@ -135,7 +135,7 @@ function Rings() {
         <text x="368" y="350" textAnchor="middle" fontSize="18">業務を</text>
         <text x="368" y="376" textAnchor="middle" fontSize="18">組み直す</text>
         <circle cx="240" cy="262" r="3.5" fill="#e8dfc9" />
-        <text x="240" y="244" textAnchor="middle" fontSize="15" fontWeight="500">AIで動く組織</text>
+        <text x="240" y="244" textAnchor="middle" fontSize="15" fontWeight="500">AIと共創する組織</text>
       </motion.g>
     </svg>
   );
@@ -326,7 +326,7 @@ export function AxLp() {
             <Rings />
             <div>
               <p className="rings-lead">研修の会社は人だけを、開発の会社は仕組みだけを、制度の会社は組織だけを扱います。AIが現場で使われる状態は、3つが重なったところにしか生まれません。</p>
-              <p className="rings-note">3つの輪が重なる真ん中が、<b>AIで動く組織</b>です。</p>
+              <p className="rings-note">3つの輪が重なる真ん中が、<b>AIと共創する組織</b>です。</p>
             </div>
           </ScrollFadeIn>
           <div className="pillars">
@@ -506,11 +506,12 @@ export function AxLp() {
               <dt>育成</dt><dd>学生時代から6年以上、地方の大学生と若手社会人の起業とキャリアを支援</dd>
             </dl>
           </ScrollFadeIn>
+          <p className="person-note"><span className="ph">支援には、進行役とAIの相談役の</span><span className="ph">2名でつきます。</span><span className="ph">開発の時は、</span><span className="ph">エンジニアが加わります。</span></p>
         </div>
       </section>
 
       <p className="closing">
-        AIを入れた会社から、<em>AIで動く</em>会社へ。
+        <span className="ph">AIを入れた会社から、</span><span className="ph"><em>AIと共創する</em>会社へ。</span>
       </p>
     </div>
     </MotionConfig>
