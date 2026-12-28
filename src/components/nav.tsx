@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { hasPublishedColumn } from "@/data/column";
 
 const serifFont = { fontFamily: 'var(--font-noto-serif), "Noto Serif JP", serif' };
 
@@ -30,6 +31,8 @@ export function Nav() {
     { href: "/#mission", jp: "使命", en: "Mission" },
     { href: "/#service", jp: "事業", en: "Service", children: serviceChildren },
     { href: "/#team", jp: "UTARI", en: "Team" },
+    // コラムは、公開ずみの記事が1本でもある時だけ出す。
+    ...(hasPublishedColumn ? [{ href: "/column", jp: "コラム", en: "Column" }] : []),
     { href: "/#contact", jp: "連絡", en: "Contact" },
   ];
 

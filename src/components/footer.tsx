@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { hasPublishedColumn } from "@/data/column";
 
 export function Footer() {
   return (
@@ -8,6 +9,11 @@ export function Footer() {
         style={{ fontFamily: 'var(--font-noto-serif), "Noto Serif JP", serif' }}
       >
         <p className="m-0">© 2026 SAMURAI UTARI Inc. All rights reserved.</p>
+        {hasPublishedColumn && (
+          <Link href="/column" className="hover:text-white/70 transition-colors">
+            コラム
+          </Link>
+        )}
         <Link href="/koukoku" className="hover:text-white/70 transition-colors">
           電子公告
         </Link>
