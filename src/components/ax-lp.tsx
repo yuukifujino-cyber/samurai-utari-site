@@ -306,7 +306,7 @@ export function AxLp() {
           </ScrollFadeIn>
           <ScrollFadeIn className="cause">
             <span className="tag">共通の原因</span>
-            <p>道具の問題ではありません。始める前に「どの事業課題を解くのか」と「どの数字で効果を見るのか」が決まっていないことです。</p>
+            <p>AIツールの問題ではありません。始める前に「どの事業課題を解くのか」と「どの数字で効果を見るのか」が決まっていないことです。</p>
           </ScrollFadeIn>
           <ScrollFadeIn className="facts">
             <div className="fact"><b><CountUp value={27.8} /><span className="u">%</span></b><p>生成AIを活用している北海道の企業の割合。全国は34.5%。</p></div>
@@ -383,7 +383,7 @@ export function AxLp() {
           <ScrollFadeIn className="wont">
             <span className="tag">やらないこと</span>
             <span className="x">ツールの販売</span><span className="x">単発の研修</span>
-            <p>売りたい道具がないので、御社の業務から考えられます。人、時間、決める方がそろわない場合は、支援をおすすめせず、何がそろえば始められるかをお伝えします。</p>
+            <p>売りたいAIツールがないので、御社の業務から考えられます。人、時間、決める方がそろわない場合は、支援をおすすめせず、何がそろえば始められるかをお伝えします。</p>
           </ScrollFadeIn>
         </div>
       </section>
@@ -394,7 +394,7 @@ export function AxLp() {
           <p className="sec-label"><b>04</b>進め方<i>/ Process</i></p>
           <h2><span className="ph">小さく証明してから、</span><span className="ph">広げます。</span></h2>
           <p className="sec-lead">最初から全社には広げません。1人で出した数字とやり方を、部門へ、経営へと持っていきます。前の段階の条件がそろったときだけ、次へ進みます。</p>
-          <p className="stairs-pre"><b>準備</b><span className="ph">1か月目は着手診断。</span><span className="ph">現在地と課題を確かめてから、</span><span className="ph">3つの段を上がります。</span></p>
+          <p className="stairs-pre"><b>準備</b><span className="ph">1か月目は着手診断。</span><span className="ph">現在地と課題を確かめ、</span><span className="ph">AI戦略を一緒につくってから、</span><span className="ph">3つの段を上がります。</span></p>
           <div className="stairs three">
             <Rise className="stair" delay={0.00}><div className="when">2<small>か月目</small></div><h3>1人で試す</h3><p><span className="ph">30日の実証。</span><span className="ph">1つの業務で、</span><span className="ph">社内に説明できる数字を</span><span className="ph">1つ出します。</span></p></Rise>
             <Rise className="stair" delay={0.12}><div className="when">3〜6<small>か月目</small></div><h3>部門の基準にする</h3><p><span className="ph">1人の成果を、</span><span className="ph">ルールと責任の線で</span><span className="ph">部門のやり方にします。</span></p></Rise>
@@ -410,8 +410,8 @@ export function AxLp() {
               <div className="way"><h4>必要な時は、開発も</h4><p><span className="ph">担当者にはつくれない仕組みが</span><span className="ph">要る時は、</span><span className="ph">私たちが開発します。</span><span className="ph">必要になった時に、</span><span className="ph">足せます。</span></p></div>
             </div>
             <dl className="ways-rhythm">
-              <div><dt>毎週</dt><dd>現場で試して、一緒に直す</dd></div>
-              <div><dt>毎月</dt><dd>経営者の方と数字を見て、計画を直す</dd></div>
+              <div><dt>週次の伴走</dt><dd>現場で試して、一緒に直す</dd></div>
+              <div><dt>月次の報告</dt><dd>経営者の方と数字を見て、計画を直す</dd></div>
               <div><dt>支え</dt><dd><span className="ph">チャットでの相談と短い打ち合わせ。</span><span className="ph">部門の勉強会と、</span><span className="ph">うまくいった型の共有</span></dd></div>
             </dl>
             <p className="ways-note"><span className="ph">基本は、</span><span className="ph">つくって出来を確かめるのも、</span><span className="ph">御社の方です。</span></p>
@@ -433,13 +433,13 @@ export function AxLp() {
             <div>
               <span className="tag">次の一歩</span>
               <h3>着手診断（1か月）</h3>
-              <p>相談で立てた仮説を、現場で確かめる1か月です。週に1回の訪問か打ち合わせで、御社の現在地を一緒に確かめ、進まない理由を分析します。効果の証明は、次の30日で行います。</p>
+              <p>相談で立てた仮説を現場で確かめ、御社のAI戦略を一緒に策定する1か月です。週に1回の打ち合わせで、御社の現在地を一緒に確かめ、進まない理由を分析します。効果の証明は、次の30日で行います。</p>
             </div>
             <ol>
               <li>現在地を確かめる。経営が動かしたい数字と、現場のいまの仕事</li>
               <li>業務を1つ選んで手間を測り、どこに課題があるかを分析する</li>
-              <li>解く事業課題と、30日後の目標の数字を決める。効果もここで見込む</li>
-              <li className="out"><span>残るもの</span>現在地と課題の整理、効果の見込みを入れた30日の実証計画</li>
+              <li>解く事業課題と、30日後の目標の数字を決め、AI戦略として合意する。効果もここで見込む</li>
+              <li className="out"><span>残るもの</span>現在地と課題の整理、AI戦略とロードマップ、効果の見込みを入れた30日の実証計画</li>
             </ol>
           </ScrollFadeIn>
           <p className="grad"><b>卒業の条件の例：</b>週次と月次の点検が、私たちの同席なしで3か月続いた。推進役が後任を1人育て、後任が業務を1つAI化した。</p>
