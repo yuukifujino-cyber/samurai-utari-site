@@ -7,6 +7,7 @@ import { koukokuList } from "@/data/koukoku";
 export const metadata: Metadata = {
   title: "電子公告 | 株式会社サムライウタリ",
   description: "株式会社サムライウタリの電子公告を掲載しています。",
+  alternates: { canonical: "/koukoku" },
 };
 
 export default function KoukokuPage() {

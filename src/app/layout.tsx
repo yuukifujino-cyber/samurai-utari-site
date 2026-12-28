@@ -7,16 +7,20 @@ import "@fontsource/noto-serif-jp/400.css";
 import "@fontsource/noto-serif-jp/500.css";
 import "@fontsource/noto-serif-jp/600.css";
 import "./globals.css";
+import { GOOGLE_SITE_VERIFICATION, HOME_DESCRIPTION, HOME_TITLE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "株式会社サムライウタリ | SAMURAI UTARI Inc.",
-  description:
-    "夢なき者に理想を。地方に、革命を。AX支援・人材教育事業を展開する株式会社サムライウタリのコーポレートサイト。",
+  // 相対パスで書いた canonical、og:url、共有用の画像を、正式なアドレスで出すための土台。
+  metadataBase: new URL(SITE_URL),
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  // canonical と og:url はページごとに書く（ここに書くと、ほかのページにも同じ値が引き継がれるため）。
   openGraph: {
-    title: "株式会社サムライウタリ | SAMURAI UTARI Inc.",
-    description: "夢なき者に、理想を。地方に、革命を。",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     type: "website",
   },
+  ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
   icons: {
     icon: [
       { url: "/favicon/favicon-32.svg", type: "image/svg+xml" },
