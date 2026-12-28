@@ -268,7 +268,7 @@ export function AxLp() {
             <h1 className="rise-2"><span className="ph">AI推進室を、</span><br /><span className="ph"><em>社内に一緒に</em></span><span className="ph">つくりませんか。</span></h1>
             <span className="stroke" aria-hidden="true"></span>
             <div className="rise-3">
-            <p className="hero-sub">地方の会社のAIの定着を、御社と一緒にやりきります。</p>
+            <p className="hero-sub"><span className="ph">半年後、AIを進める人とルールが、</span><span className="ph">御社の中に残ります。</span></p>
             <p className="lead"><span className="ph">AIを全社で進める専任の部署を、</span><span className="ph">いまいる人だけでつくるのは</span><span className="ph">簡単ではありません。</span><br /><span className="ph">サムライウタリは現場に入り、</span><span className="ph">御社の中に<b>AI推進室</b>を</span><span className="ph">一緒につくります。</span><span className="ph">業務の流れ、人の役割、</span><span className="ph">評価、経営の計画までを、</span><span className="ph">御社の方と組み直します。</span><span className="ph">私たちはこれを、</span><span className="ph">AX（AIによる組織変革）と</span><span className="ph">呼んでいます。</span><span className="ph">北海道から、</span><span className="ph">地方の会社のための</span><span className="ph">支援です。</span></p>
             <div className="cta">
               <a className="btn" href="#contact">まずは1時間、相談する</a>
