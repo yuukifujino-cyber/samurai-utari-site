@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Nav } from "@/components/nav";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import { LearningJoin } from "@/components/learning-join";
 import { LearningPlayer } from "@/components/learning-player";
 import { allLessonsReady, comingChapters, freeChapter, freeLessons, phrases } from "@/data/learning";
+import { MEMBER_COOKIE, isValidMemberCookie, memberTrialMode } from "@/lib/members";
+import { logoutMember } from "./actions";
 import "@/components/learning.css";
 
 const title = "AX動画講座｜AI推進の担当者が最初に見る動画｜株式会社サムライウタリ";
 const description =
-  "社内でAIを進める役を任された方のための、AX（AIトランスフォーメーション）の動画講座です。第1章の4本を、登録なし、無料でご覧いただけます。札幌の株式会社サムライウタリが制作しています。";
+  "社内でAIを進める役を任された方のための、AX（AIトランスフォーメーション）の動画講座です。無料の会員登録で、第1章の4本をご覧いただけます。札幌の株式会社サムライウタリが制作しています。";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +25,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
 };
 
-export default function LearningPage() {
+export default async function LearningPage() {
+  const isMember = isValidMemberCookie((await cookies()).get(MEMBER_COOKIE)?.value);
+  // 会員でない方には、動画ファイルの場所を渡さない。
+  const lessons = isMember ? freeLessons : freeLessons.map((l) => ({ no: l.no, title: l.title, goal: l.goal }));
+
   return (
     <main>
       <Nav />
@@ -35,9 +43,9 @@ export default function LearningPage() {
             </h1>
             <span className="stroke" aria-hidden="true" />
             <p className="sub">
-              <span className="ph">第1章の4本を、</span>
-              <span className="ph">無料で公開しています。</span>
-              <span className="ph">登録は要りません。</span>
+              <span className="ph">無料の会員登録で、</span>
+              <span className="ph">第1章の4本を</span>
+              <span className="ph">ご覧いただけます。</span>
             </p>
             <p className="lead">
               AX（AIトランスフォーメーション）は、AIを使うことではなく、AIを前提に業務を作り直すことです。社内でAIを進める役を任された方が、何から始めるかを1本ずつ学べます。
@@ -45,7 +53,7 @@ export default function LearningPage() {
           </div>
         </header>
 
-        <section className="watch">
+        <section className="watch" id="watch">
           <div className="wrap">
             <div className="chapter">
               <p className="chapter-no">第{freeChapter.no}章</p>
@@ -58,9 +66,32 @@ export default function LearningPage() {
               </h2>
               <p className="chapter-goal">見終わると：{freeChapter.goal}</p>
             </div>
-            <LearningPlayer lessons={freeLessons} />
+            <LearningPlayer lessons={lessons} locked={!isMember} />
+            {isMember && (
+              <form action={logoutMember} className="member-line">
+                <span>会員登録ずみです。</span>
+                <button type="submit">ログアウト</button>
+              </form>
+            )}
           </div>
         </section>
+
+        {!isMember && (
+          <section className="join" id="join">
+            <div className="wrap">
+              <div className="join-text">
+                <h2>
+                  <span className="ph">会員登録</span>
+                  <span className="ph">（無料）</span>
+                </h2>
+                <p>
+                  会社名、お名前、メールアドレスの3つだけで、すぐにご覧いただけます。続きの章を公開した時は、メールでお知らせします。
+                </p>
+              </div>
+              <LearningJoin trial={memberTrialMode} />
+            </div>
+          </section>
+        )}
 
         <section className="next">
           <div className="wrap">
@@ -69,7 +100,7 @@ export default function LearningPage() {
               <span className="ph">順に公開します。</span>
             </h2>
             <p className="note">
-              続きの公開をお知らせします。ご希望の方は、下のフォームに「続きを知りたい」とひとことお書きください。
+              公開した時は、会員の方にメールでお知らせします。
             </p>
             <ol className="chapters">
               {comingChapters.map((c) => (
@@ -104,7 +135,7 @@ export default function LearningPage() {
           </div>
         </section>
       </div>
-      <Contact lead="続きの公開のお知らせ、育成の伴走のご相談は、こちらからどうぞ。最初のご相談は1時間、無料です。" />
+      <Contact lead="育成の伴走、組織への広げ方のご相談は、こちらからどうぞ。最初のご相談は1時間、無料です。" />
       <Footer />
     </main>
   );

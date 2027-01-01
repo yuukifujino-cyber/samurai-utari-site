@@ -16,7 +16,7 @@ function Phrased({ text }: { text: string }) {
 }
 
 /** 動画の再生枠と、その下（PCでは横）の動画の一覧。一覧を押すと、枠の動画が切り替わる。 */
-export function LearningPlayer({ lessons }: { lessons: Lesson[] }) {
+export function LearningPlayer({ lessons, locked }: { lessons: Lesson[]; locked: boolean }) {
   const [index, setIndex] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const current = lessons[index];
@@ -31,7 +31,15 @@ export function LearningPlayer({ lessons }: { lessons: Lesson[] }) {
     <div className="player">
       <div className="stage" ref={stageRef}>
         <div className="screen">
-          {current.src ? (
+          {locked ? (
+            <div className="soon">
+              <span className="soon-no">第1章 {current.no}本目</span>
+              <span className="soon-text">無料の会員登録でご覧いただけます</span>
+              <a href="#join" className="soon-btn">
+                会員登録へ
+              </a>
+            </div>
+          ) : current.src ? (
             // key を変えて、動画を切り替えた時に前の動画の続きから始まらないようにする。
             <video key={current.src} src={current.src} poster={current.poster} controls playsInline preload="metadata" />
           ) : (
@@ -59,7 +67,7 @@ export function LearningPlayer({ lessons }: { lessons: Lesson[] }) {
                 <span className="l-title">
                   <Phrased text={l.title} />
                 </span>
-                <span className="l-meta">{l.src ? (l.length ?? "無料") : "準備中"}</span>
+                <span className="l-meta">{locked ? "会員登録で視聴" : l.src ? (l.length ?? "視聴できます") : "準備中"}</span>
               </span>
             </button>
           </li>

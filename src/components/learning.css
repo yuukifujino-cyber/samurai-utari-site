@@ -54,6 +54,31 @@
 .learn .l-title{font-size:14.5px;line-height:1.8;color:var(--indigo)}
 .learn .l-meta{font-size:12px;letter-spacing:.08em;color:var(--muted)}
 
+.learn .soon-btn{margin-top:8px;display:inline-flex;align-items:center;padding:10px 24px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:13px;letter-spacing:.12em;transition:background .3s}
+.learn .soon-btn:hover{background:rgba(255,255,255,.12)}
+.learn .member-line{margin-top:28px;display:flex;gap:14px;align-items:baseline;font-size:13px;color:var(--muted)}
+.learn .member-line button,.learn .join-switch button{background:transparent;border:0;padding:0;font:inherit;color:var(--indigo);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* 会員登録 */
+.learn .join{padding-bottom:clamp(64px,8vw,104px);scroll-margin-top:100px}
+.learn .join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.learn .join .wrap::before{content:"";grid-column:1/-1;border-top:1px solid var(--line)}
+.learn .join h2{font-weight:400;font-size:clamp(22px,2.8vw,30px);line-height:1.7;letter-spacing:.08em;color:var(--deep)}
+.learn .join-text p{margin-top:14px}
+.learn .join-card{background:#fff;border:1px solid var(--line);border-top:2px solid var(--indigo);padding:clamp(22px,3vw,34px)}
+.learn .join-card form{display:flex;flex-direction:column;gap:16px}
+.learn .join-card label{display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.06em;color:var(--indigo)}
+.learn .join-card input[type="text"],.learn .join-card input[type="email"]{width:100%;padding:11px 12px;border:1px solid rgba(18,53,99,.3);border-radius:0;background:var(--paper);font:inherit;font-size:16px;letter-spacing:0;color:var(--deep)}
+.learn .join-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.learn .join-privacy{font-size:12.5px;line-height:1.9;color:var(--muted)}
+.learn .join-card .join-consent{flex-direction:row;align-items:center;gap:10px;font-size:14px;color:var(--text);cursor:pointer}
+.learn .join-consent input{width:18px;height:18px;accent-color:var(--indigo)}
+.learn .join-error{font-size:13.5px;line-height:1.8;color:var(--shu)}
+.learn .join-trial{margin-bottom:16px;padding:8px 12px;border:1px solid var(--shu);color:var(--shu);font-size:12.5px;line-height:1.8}
+.learn .join-card .btn{margin-top:4px;justify-content:center;cursor:pointer;font-family:inherit}
+.learn .join-card .btn:disabled{opacity:.6;cursor:default}
+.learn .join-switch{font-size:13px;color:var(--muted)}
+
 /* これから公開する章 */
 .learn .next{background:var(--washi);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(56px,7vw,96px) 0}
 .learn .next h2{font-weight:400;font-size:clamp(22px,2.8vw,30px);line-height:1.7;letter-spacing:.08em;color:var(--deep)}
@@ -72,5 +97,6 @@
 
 @media(max-width:860px){
   .learn .player{grid-template-columns:1fr}
+  .learn .join .wrap{grid-template-columns:1fr}
   .learn .chapters{grid-template-columns:1fr}
 }
